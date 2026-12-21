@@ -42,7 +42,8 @@ h1,h2,h3,p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}
 .hero{position:relative;padding-block:clamp(3rem,7vw,5.5rem) clamp(2.5rem,5vw,4rem)}
 h1{font-size:clamp(2.625rem,7.6vw,5.75rem);line-height:1.12;letter-spacing:-.045em;font-weight:800}
 .lead{margin-top:1.5rem;max-width:31rem;font-size:clamp(1.0625rem,1.7vw,1.3125rem);line-height:1.6;color:#cbd6ea}
-.nums{display:flex;flex-wrap:wrap;gap:1rem clamp(1.5rem,4vw,3rem);min-height:4rem;margin:1.75rem 0 0;transition:opacity .3s ease}.nums:not(.in-yet){opacity:0}.nums div{display:flex;flex-direction:column-reverse}.nums dt{font-size:.875rem;color:rgb(255 255 255/.72)}.nums dd{margin:0;font-size:clamp(1.5rem,2.6vw,2rem);font-weight:800;letter-spacing:-.03em;line-height:1.3;font-variant-numeric:tabular-nums}
+.nums{display:flex;align-items:flex-end;flex-wrap:wrap;gap:1rem clamp(1.5rem,4vw,3rem);min-height:4rem;margin:1.75rem 0 0;transition:opacity .3s ease}.nums:not(.in-yet){opacity:0}.nums div{display:flex;flex-direction:column-reverse}.nums dt{font-size:.875rem;color:rgb(255 255 255/.72)}.nums dd{margin:0;font-size:clamp(1.5rem,2.6vw,2rem);font-weight:800;letter-spacing:-.03em;line-height:1.3;font-variant-numeric:tabular-nums}
+#n-win,#n-mac{font-size:1.125rem;font-weight:600}
 .acts{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
 .meta a{display:inline-block}.meta{margin-top:1rem;font-size:.9375rem;letter-spacing:.005em;color:#a9b8d3}
 .art{position:absolute;z-index:0;top:.25rem;right:-7rem;width:min(44vw,34rem);pointer-events:none}
@@ -263,7 +264,7 @@ footer{margin-top:clamp(5rem,11vw,9rem);padding-block:2.5rem 3rem;border-top:1px
 <h1>AI가 고치고,<br>내가 정합니다.</h1>
 <p class="lead">한글 파일(.hwp, .hwpx)을 편집하고 공유 전에 개인정보를 점검하세요. AI가 제안한 수정은 하나씩 검토하고 반영할 수 있습니다.</p>
 <div class="acts"><a class="btn main" data-get="mac" href="https://github.com/est-alan/alandocs-app/releases/latest/download/AlanDocs-Mac.dmg">Mac용 내려받기</a><a class="btn line" data-get="win" href="https://github.com/est-alan/alandocs-app/releases/latest/download/AlanDocs-Windows-Setup.exe">Windows용 내려받기</a></div>
-<p class="meta"><span id="ver">v0.1.0</span> · Windows 10·11 · macOS 12 이상(Apple Silicon) · <a href="#help">설치 도움말</a> · <a href="#workflow">AI 워크플로 체험하기 ↓</a></p>
+<p class="meta"><span id="ver">v0.1.0</span> · Windows 10·11 · macOS 12 이상(Apple Silicon) · <a href="#help">설치 도움말</a></p>
 <dl class="nums"><div><dt>누적 내려받기</dt><dd id="n-all"></dd></div><div><dt>Windows 내려받기</dt><dd id="n-win"></dd></div><div><dt>Mac 내려받기</dt><dd id="n-mac"></dd></div></dl>
 </div>
 <div class="in" id="show">
