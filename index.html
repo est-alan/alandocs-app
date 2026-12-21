@@ -71,8 +71,87 @@ h3{font-size:1.1875rem;line-height:1.4;letter-spacing:-.015em}
 .shot{width:100%;border-radius:clamp(.6rem,1.4vw,1.1rem);box-shadow:0 0 0 1px rgb(19 28 46/.1),0 1.75rem 4rem -1.75rem rgb(16 29 56/.35);background:#fff}
 .points{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.75rem 2rem;margin-top:clamp(2rem,4vw,3rem)}
 .points p{margin-top:.35rem;color:var(--sub);font-size:1rem}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.25rem clamp(1.5rem,4vw,3.5rem)}
-.two .shot{margin-bottom:1.25rem}.two p{color:var(--sub)}
+/* 공유 전 점검 */
+.inspect{display:grid;grid-template-columns:1.23fr 1fr;overflow:hidden;border:1px solid var(--line);border-radius:1.5rem;background:#fff;box-shadow:0 1.5rem 3rem -2rem #182a503d}
+.proof-desk{display:grid;place-items:center;padding:clamp(2rem,4vw,4rem);background:#e1eaf9}
+.proof-sheet{position:relative;overflow:hidden;width:100%;max-width:31rem;background:white;border-radius:.35rem;padding:clamp(1.75rem,3vw,2.8rem);box-shadow:0 1.3rem 2.25rem -1.25rem #17294d42,0 1px 4px #21345a0d}
+.proof-letterhead{display:flex;align-items:center;justify-content:center;gap:.45rem;color:#355785;font-weight:700;font-size:1rem;letter-spacing:.07em}
+.proof-letterhead svg{width:1.65rem}
+.proof-sheet h3{margin-top:1.3rem;padding-block:1.35rem .9rem;border-top:2px solid #273e63;font-size:clamp(1.35rem,2vw,1.75rem);letter-spacing:-.045em;text-align:center}
+.proof-sheet p{color:#394761;font-size:1rem;line-height:1.85}
+.proof-sheet dl{margin-top:1.2rem;padding:1rem 0;border-block:1px solid var(--line);display:grid;gap:.75rem}
+.proof-sheet dl div{display:grid;grid-template-columns:4rem 1fr;align-items:baseline}
+.proof-sheet dt{font-size:.95rem;color:var(--sub);font-weight:600;letter-spacing:.1em}
+.proof-sheet dd{font-variant-numeric:tabular-nums;line-height:1.8}
+.proof-sheet mark{display:inline-block;font-weight:650;line-height:1.5;padding:.1em .3em;margin-inline:-.3em .2em;border-radius:.25em;background:#ffedb1;color:#694500}
+.proof-sheet mark.fixed{background:var(--insbg);color:var(--ins)}
+.proof-sign{text-align:center;font-size:1.125rem;font-weight:700;margin-top:1.6rem;letter-spacing:.32em}
+.proof-review{display:flex;flex-direction:column;padding:1.35rem clamp(1.75rem,3.5vw,3.25rem) 1.6rem}
+.proof-top,.proof-status,.proof-title,.proof-change{display:flex;align-items:center}
+.proof-top,.proof-status{justify-content:space-between;gap:1rem}
+.proof-top{min-height:3.55rem;padding-bottom:.7rem}
+.proof-top h3{font-size:1.4rem;letter-spacing:-.035em}
+.inspect button{border:none;background:none;font-weight:650;cursor:pointer;touch-action:manipulation;min-height:2.75rem}
+.proof-play{color:var(--sub);font-size:.9375rem;padding:0}
+.proof-play:hover{color:var(--blue)}
+.finding{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-block:1.35rem;border-top:1px solid var(--line)}
+.proof-title{gap:.6rem}
+.proof-title svg{width:1.45rem;stroke:var(--blue);fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.proof-title h4{font-size:1.25rem;letter-spacing:-.02em;margin:0}
+.finding p{margin:.25rem 0 .55rem;color:var(--sub);font-size:1rem}
+.proof-change{gap:.8rem;flex-wrap:wrap;font-size:1.125rem;font-variant-numeric:tabular-nums;line-height:1.5}
+.proof-change strong{color:var(--ins)}
+.proof-change span[aria-hidden]{color:#667994}
+.proof-change del{background:none}
+.finding button{margin-top:1rem;background:var(--night);color:#fff;padding:.5rem 1.15rem;font-size:.975rem;border-radius:.8rem}
+.finding button:hover{background:#21478a}
+.finding.done-check button{background:var(--paper);color:var(--sub)}
+.finding.done-check button:hover{background:#e1eaf9}
+.finding.done-check svg,.inspect.complete .proof-status{color:var(--ins)}
+.proof-status{border-top:1px solid var(--line);padding-top:1.05rem;font-size:.95rem;font-weight:650;color:var(--sub)}
+.proof-status span+span{display:flex;gap:.3rem}
+.proof-status i{width:2.5rem;height:.375rem;background:#d6deeb;border-radius:1rem}
+.proof-status i.filled{background:#1e9b61}
+@media(prefers-reduced-motion:no-preference){
+  .inspect.scanning .proof-sheet::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 85%,#3874ee22);border-bottom:2px solid #4271d3;animation:proof-scan 1.55s ease-in-out both;pointer-events:none}
+  .proof-sheet mark.fixed{animation:proof-fix .48s var(--out) both}
+  .proof-sheet mark.next{animation:proof-focus 1s ease-in-out 2}
+  .finding.next button{animation:proof-focus 1s ease-in-out 2}
+  .inspect.paused *,.inspect.paused .proof-sheet::after{animation-play-state:paused!important}
+}
+@keyframes proof-scan{0%{transform:translateY(-100%);opacity:0}12%,85%{opacity:1}100%{transform:none;opacity:0}}
+@keyframes proof-fix{from{opacity:.3;transform:translateY(.25em)}}
+@keyframes proof-focus{50%{box-shadow:0 0 0 .3rem #417ce633}}
+@media(max-width:54rem){
+  .inspect{grid-template-columns:1fr}
+  .proof-desk{padding:1.5rem}
+  .proof-sheet{padding:1.5rem;max-width:36rem}
+  .proof-sheet h3{margin-top:.85rem;padding-block:.85rem .6rem}
+  .proof-sheet dl{margin-top:.65rem;padding-block:.75rem;gap:.45rem}
+  .proof-sign{margin-top:.9rem;font-size:1rem}
+  .proof-review{padding:1rem 1.5rem}
+  .finding{display:grid;grid-template-columns:1fr auto;column-gap:1rem;align-items:center;padding-block:1rem}
+  .finding button{grid-column:2;grid-row:1/4;margin:0}
+  .finding p,.proof-change{grid-column:1}
+}
+@media(max-width:36rem){
+  .inspect{border-radius:1rem}
+  .proof-desk,.proof-sheet,.proof-review{padding:1rem}
+  .proof-letterhead,.proof-sheet p,.proof-sheet dt{font-size:.875rem}
+  .proof-sheet h3{font-size:clamp(1.025rem,4.8vw,1.25rem);padding-bottom:.2rem}
+  .proof-sheet p,.proof-sign{display:none}
+  .proof-sheet dl{border-bottom:0;padding-bottom:0;font-size:.925rem}
+  .proof-sheet dl div{grid-template-columns:2.65rem 1fr}
+  .proof-top h3{font-size:1.17rem}
+  .proof-title h4{font-size:1.07rem}
+  .finding{column-gap:.35rem}
+  .finding p,.proof-change{grid-column:1/-1;font-size:.93rem}
+  .finding button{grid-row:1;grid-column:2;padding:.4rem .65rem;font-size:.875rem}
+  .finding p{margin:0 0 .35rem}
+  .proof-change{gap:.5rem}
+  .proof-status{padding-block:.75rem 0}
+  .proof-sheet dd{letter-spacing:-.015em}
+}
 
 /* try it */
 .try{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);border-radius:1.5rem;overflow:hidden;background:var(--night);color:#fff}
@@ -245,7 +324,7 @@ summary{padding-block:1.15rem;font-size:1.125rem;font-weight:700;letter-spacing:
 footer{margin-top:clamp(5rem,11vw,9rem);padding-block:2.5rem 3rem;border-top:1px solid var(--line);font-size:.9375rem;letter-spacing:.005em;color:var(--sub)}footer p+p{margin-top:.4rem}
 
 @media(max-width:56rem){.show{grid-template-columns:minmax(0,1fr)}.names{flex-direction:row;gap:1.35rem;overflow-x:auto;scrollbar-width:none;margin-inline:-1.25rem;padding-inline:1.25rem}.names::-webkit-scrollbar{display:none}.all{columns:2}.head,.try,.rows>li{grid-template-columns:minmax(0,1fr)}.points{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet{margin-inline-end:clamp(1rem,3vw,2.5rem);margin-bottom:0}.art{top:auto;bottom:0;right:-9rem;opacity:.5}}
-@media(max-width:40rem){.nav nav{display:none}.two,.points{grid-template-columns:minmax(0,1fr)}.top{background:linear-gradient(var(--night) calc(100% - 15rem),transparent 0)}.all{columns:1}.s-ai{gap:.65rem}.paper{padding:1rem 1.25rem;line-height:1.75}.pg{width:7.5rem;padding:.8rem .85rem}.pg.l{transform:translateX(-52%) rotate(-6deg)}.pg.r{transform:translateX(52%) rotate(6deg)}.tabs{margin-inline:0;width:auto}.tabs button{padding-inline:1rem}}
+@media(max-width:40rem){.nav nav{display:none}.points{grid-template-columns:minmax(0,1fr)}.top{background:linear-gradient(var(--night) calc(100% - 15rem),transparent 0)}.all{columns:1}.s-ai{gap:.65rem}.paper{padding:1rem 1.25rem;line-height:1.75}.pg{width:7.5rem;padding:.8rem .85rem}.pg.l{transform:translateX(-52%) rotate(-6deg)}.pg.r{transform:translateX(52%) rotate(6deg)}.tabs{margin-inline:0;width:auto}.tabs button{padding-inline:1rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.pick button{transition:none}.btn:active,.pick button:active{transform:none;opacity:.7}.done{animation:none}}
 @media(prefers-reduced-transparency:reduce){.nav{background:var(--night);backdrop-filter:none;-webkit-backdrop-filter:none}}
 @media(prefers-contrast:more){:root{--sub:#2c3547;--line:#6b768a}.nav{background:var(--night);border-bottom:1px solid #fff}}
@@ -365,11 +444,55 @@ footer{margin-top:clamp(5rem,11vw,9rem);padding-block:2.5rem 3rem;border-top:1px
 </div></section>
 
 <section id="check"><div class="in">
-<div class="head"><h2>보내기 전에<br>한 번 더.</h2><p>놓치기 쉬운 것을 찾아 줍니다. 가릴지, 고칠지는 직접 정합니다.</p></div>
-<div class="two">
-<div><img class="shot" src="img/privacy-panel.webp" width="804" height="1110" loading="lazy" alt="전화번호 원문과 가림 미리보기"><h3>개인정보</h3><p>전화번호와 이메일 등을 찾아 어떻게 가려질지 보여 줍니다.</p></div>
-<div><img class="shot" src="img/date-panel.webp" width="804" height="1110" loading="lazy" alt="요일이 틀린 날짜의 수정 전후"><h3>날짜와 표기</h3><p>요일이 틀린 날짜, 맞지 않는 번호와 금액 등을 찾습니다.</p></div>
-</div></div></section>
+<div class="head"><h2>보내기 전에,<br>한 번 더 점검하세요.</h2>
+<p>문서에 남은 전화번호와 잘못 적은 요일을 찾아냅니다. 아래 예시에서 가릴 정보와 고칠 내용을 직접 선택해 보세요.</p></div>
+<div class="inspect" role="group" aria-label="공유 전 점검 체험">
+  <div class="proof-desk">
+    <div class="proof-sheet">
+      <div class="proof-letterhead">
+        <svg aria-hidden="true" viewBox="0 0 36 32" fill="currentColor"><path d="M2 6v21l14 4V10zm32 0v21l-14 4V10z"/><path d="M7 1v4l11 3 11-3V1L18 4z" opacity=".55"/></svg>
+        한빛도서관
+      </div>
+      <h3>스마트 도서관 설명회 안내</h3>
+      <p>새로 도입하는 무인 대출기와 통합 예약 시스템의 사용 방법을 소개합니다.</p>
+      <dl>
+        <div><dt>일시</dt><dd><mark id="proof-day">2027. 1. 15. (목)</mark> 14:00</dd></div>
+        <div><dt>장소</dt><dd>한빛도서관 1층 강당</dd></div>
+        <div><dt>문의</dt><dd><mark id="proof-phone">010-0000-1234</mark></dd></div>
+      </dl>
+      <div class="proof-sign" aria-hidden="true">한빛도서관장</div>
+    </div>
+  </div>
+  <div class="proof-review">
+    <div class="proof-top">
+      <h3>공유 전 점검</h3>
+      <button class="proof-play" type="button" hidden>일시정지</button>
+    </div>
+    <div class="finding" data-field="phone">
+      <div class="proof-title">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.5 5v6q0 7 8.5 11 8.5-4 8.5-11V5z"/><path d="M9 12l2 2 4-5"/></svg>
+        <h4>개인정보</h4>
+      </div>
+      <p>연락처를 공개해도 되는지 확인하세요.</p>
+      <div class="proof-change"><span>010-0000-1234</span><span aria-hidden="true">→</span><strong>***-****-****</strong></div>
+      <button type="button" aria-controls="proof-phone" hidden>전화번호 가리기</button>
+    </div>
+    <div class="finding" data-field="day">
+      <div class="proof-title">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></svg>
+        <h4>날짜와 요일</h4>
+      </div>
+      <p>2027년 1월 15일은 금요일입니다.</p>
+      <div class="proof-change"><del>목요일</del><span aria-hidden="true">→</span><strong>금요일</strong></div>
+      <button type="button" aria-controls="proof-day" hidden>요일 고치기</button>
+    </div>
+    <div class="proof-status">
+      <span aria-live="polite">2건 확인 필요</span><span aria-hidden="true"><i></i><i></i></span>
+    </div>
+  </div>
+</div>
+<p class="fine">체험에서는 예시 문서만 바뀝니다. 앱에서는 AI 연결 없이 이메일 주소를 찾고, 번호 순서가 맞는지, 숫자와 한글로 쓴 금액이 같은지도 확인할 수 있습니다.</p>
+</div></section>
 
 <section id="privacy"><div class="in">
 <div class="head"><h2>문서는<br>내 컴퓨터에.</h2><p>AI는 필요할 때만 연결합니다. 연결하지 않아도 편집과 점검을 쓸 수 있습니다.</p></div>
@@ -560,6 +683,95 @@ document.querySelector('a[href="#help"]').addEventListener('click',()=>{document
   }else visible=true;
   document.addEventListener('visibilitychange',sync);
   calm.addEventListener('change',takeOver);
+  sync();
+}
+{ // Only the two fields in the sample notice are changed.
+  const demo=document.querySelector('.inspect'),play=demo.querySelector('.proof-play');
+  const status=demo.querySelector('.proof-status span'),bars=demo.querySelectorAll('.proof-status i');
+  const calm=matchMedia('(prefers-reduced-motion:reduce)');
+  const edits=[...demo.querySelectorAll('.finding')].map(row=>{
+    const button=row.querySelector('button'),field=document.getElementById(button.getAttribute('aria-controls'));
+    const phone=row.dataset.field==='phone';
+    return {row,button,field,original:field.textContent,label:button.textContent,
+      changed:phone?'***-****-****':'2027. 1. 15. (금)',undo:phone?'전화번호 되돌리기':'요일 되돌리기'};
+  });
+  function apply(edit,done){
+    edit.field.textContent=done?edit.changed:edit.original;
+    edit.field.classList.toggle('fixed',done);
+    edit.row.classList.toggle('done-check',done);
+    edit.button.textContent=done?edit.undo:edit.label;
+    const count=edits.filter(e=>e.field.classList.contains('fixed')).length;
+    status.textContent=count===2?'2건 반영 완료':(2-count)+'건 확인 필요';
+    bars.forEach((bar,i)=>bar.classList.toggle('filled',i<count));
+    demo.classList.toggle('complete',count===2);
+  }
+  function highlight(index){
+    edits.forEach(({row,field},i)=>{
+      row.classList.toggle('next',i===index);
+      field.classList.toggle('next',i===index);
+    });
+  }
+  const steps=[
+    [1650,()=>{demo.classList.remove('scanning');highlight(0);}],
+    [2500,()=>{highlight(-1);apply(edits[0],true);}],
+    [1550,()=>highlight(1)],
+    [2700,()=>{highlight(-1);apply(edits[1],true);}]
+  ];
+  let mode=calm.matches?'manual':'play',seen=false,timer=null,start,step=0,left=steps[0][0];
+  function sync(){
+    if(timer!==null){
+      clearTimeout(timer);
+      timer=null;
+      left=Math.max(0,left-(performance.now()-start));
+    }
+    const active=mode==='play'&&seen&&!document.hidden;
+    demo.classList.toggle('paused',mode!=='manual'&&!active);
+    play.textContent=mode==='play'?'Ⅱ 일시정지':mode==='pause'?'▶ 계속 보기':calm.matches?'↻ 처음으로':'↻ 다시 보기';
+    if(!active)return;
+    start=performance.now();
+    timer=setTimeout(()=>{
+      timer=null;
+      steps[step][1]();
+      step++;
+      if(step===steps.length)mode='manual';
+      else left=steps[step][0];
+      sync();
+    },left);
+  }
+  function manual(){
+    mode='manual';
+    demo.classList.remove('scanning');
+    highlight(-1);
+    sync();
+  }
+  for(const edit of edits){
+    edit.button.hidden=false;
+    edit.button.addEventListener('focus',()=>{if(edit.button.matches(':focus-visible'))manual();});
+    edit.button.addEventListener('click',()=>{
+      manual();
+      apply(edit,!edit.field.classList.contains('fixed'));
+    });
+  }
+  play.hidden=false;
+  play.addEventListener('click',()=>{
+    if(mode==='manual'){
+      edits.forEach(edit=>apply(edit,false));
+      if(!calm.matches){
+        mode='play';step=0;left=steps[0][0];
+        demo.classList.add('scanning');
+      }
+    }else mode=mode==='play'?'pause':'play';
+    sync();
+  });
+  demo.classList.toggle('scanning',mode==='play');
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([entry])=>{
+      seen=entry.isIntersecting&&entry.intersectionRatio>=.45;
+      sync();
+    },{threshold:[0,.45]}).observe(demo);
+  }else seen=true;
+  document.addEventListener('visibilitychange',sync);
+  calm.addEventListener('change',manual);
   sync();
 }
 { // try it: keep or cancel each edit
