@@ -51,7 +51,7 @@ h1{font-size:clamp(2.625rem,7.6vw,5.75rem);line-height:1.12;letter-spacing:-.045
 .stage{padding-block:0 .5rem;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .stage.held{cursor:grabbing}
 .track{display:flex;gap:1.5rem;will-change:transform}
-.track figure{flex:0 0 100%;margin:0;border-radius:clamp(.6rem,1.4vw,1.1rem);overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgb(19 28 46/.1),0 2rem 4.5rem -1.5rem rgb(16 29 56/.45)}
+.track figure{position:relative;flex:0 0 100%;margin:0;border-radius:clamp(.6rem,1.4vw,1.1rem);overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgb(19 28 46/.1),0 2rem 4.5rem -1.5rem rgb(16 29 56/.45)}
 .track img{width:100%;-webkit-user-drag:none}
 .tabs{position:relative;display:flex;width:max-content;max-width:100%;margin:1.75rem auto 0;padding:.3rem;border-radius:1.1rem;background:#dfe6f2;overflow-x:auto;scrollbar-width:none;color:var(--ink)}
 .tabs::-webkit-scrollbar{display:none}
@@ -93,6 +93,8 @@ del,ins{padding-block:.1em;box-decoration-break:clone;-webkit-box-decoration-bre
 .rows>li:last-child{border-bottom:1px solid var(--line)}.rows p{color:var(--sub)}
 
 /* AI 워크플로 */
+.head .item{display:flex;align-items:center;gap:.8rem;width:max-content;margin-bottom:1rem;padding:.75rem 1.4rem .75rem 1.1rem;border:1px solid var(--line);border-radius:.8rem;background:#fff;color:var(--ink);font-size:1.125rem;line-height:1.4}.item svg{flex:none;width:1.6rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}.item b{font-weight:600}
+.stage .here{position:absolute;left:.75%;top:14%;width:12.6%;height:5.4%;border-radius:clamp(.2rem,.8vw,.65rem);box-shadow:0 0 0 clamp(1.5px,.22vw,3px) var(--blue)}
 .wf .play{height:26rem;margin-bottom:1.5rem}.wf h3{font-size:1.5rem;letter-spacing:-.03em;margin-bottom:.4rem}.wf .wait>*{visibility:hidden}.fine{margin-top:2rem;font-size:.9375rem;color:var(--sub)}
 .s-rev{width:min(86%,26rem);padding:1.4rem 1.6rem;border-radius:.8rem;background:#fff}.s-rev>b{display:block;font-size:1.1875rem}.s-rev small{display:block;font-size:.8125rem;line-height:1.4;font-weight:400;color:var(--sub)}
 .s-rev li{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding-block:.65rem;border-bottom:1px solid var(--line);font-weight:600;line-height:1.4}.s-rev em{flex:none;padding:.2rem .7rem;border-radius:.6rem;font-style:normal;font-size:.9375rem;font-weight:700}
@@ -187,7 +189,7 @@ footer{margin-top:clamp(5rem,11vw,9rem);padding-block:2.5rem 3rem;border-top:1px
 <div class="in" id="show">
 <div class="stage"><div class="track">
 <figure id="s0" role="tabpanel" aria-labelledby="t0"><img src="img/ai.webp" width="2200" height="1372" draggable="false" alt="제안서에 AI가 고친 곳이 빨간색과 초록색으로 표시되고, 오른쪽 AI 도우미에 유지와 취소 단추가 있는 화면"></figure>
-<figure id="s1" role="tabpanel" aria-labelledby="t1"><img src="img/workflow.webp" width="2200" height="1372" draggable="false" alt="제안요청서 옆 AI 도우미에서 검토 에이전트가 입찰 참가 자격을 표로 정리한 화면"></figure>
+<figure id="s1" role="tabpanel" aria-labelledby="t1"><img src="img/workflow.webp" width="2200" height="1372" draggable="false" alt="제안요청서 옆 AI 도우미에서 검토 에이전트가 입찰 참가 자격을 표로 정리한 화면. 왼쪽 메뉴에 AI 워크플로가 있습니다"><i class="here"></i></figure>
 <figure id="s2" role="tabpanel" aria-labelledby="t2"><img src="img/table.webp" width="2200" height="1372" draggable="false" alt="표와 그 숫자로 만든 막대 차트가 있는 문서"></figure>
 <figure id="s3" role="tabpanel" aria-labelledby="t3"><img src="img/privacy.webp" width="2200" height="1372" draggable="false" alt="문서에서 전화번호와 이메일을 찾아 가림 미리보기를 보여 주는 화면"></figure>
 <figure id="s4" role="tabpanel" aria-labelledby="t4"><img src="img/date.webp" width="2200" height="1372" draggable="false" alt="요일이 틀린 날짜를 찾아 수정 전후를 보여 주는 화면"></figure>
@@ -217,7 +219,7 @@ footer{margin-top:clamp(5rem,11vw,9rem);padding-block:2.5rem 3rem;border-top:1px
 </div></div></section>
 
 <section id="workflow"><div class="in">
-<div class="head"><h2>제안서 일은<br>에이전트에게.</h2><p>AI 워크플로에서 에이전트를 고르고 문서를 정하면 시작합니다. 필요한 정보는 대화로 물어봅니다.</p></div>
+<div class="head"><h2>제안서 일은<br>에이전트에게.</h2><div><p class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.9 5.2 3.8 8.1 9 9-5.2.9-8.1 3.8-9 9-.9-5.2-3.8-8.1-9-9 5.2-.9 8.1-3.8 9-9z"/></svg><b>AI 워크플로</b></p><p>앱 왼쪽 메뉴에서 AI 워크플로를 엽니다. 에이전트를 고르고 문서를 정하면 시작합니다.</p></div></div>
 <div class="two wf">
 <div><div class="play" aria-hidden="true"><div class="s-rev"><b class="up" style="--d:0.1s">입찰 참가 자격</b><ul><li class="up" style="--d:0.5s"><span>사업자 등록<small>제안요청서 5쪽</small></span><em class="pop g" style="--d:1.5s">충족 확인</em></li><li class="up" style="--d:0.75s"><span>유사 사업 실적<small>제안요청서 6쪽</small></span><em class="pop y" style="--d:1.95s">확인 필요</em></li><li class="up" style="--d:1.0s"><span>공동 수급 조건<small>제안요청서 7쪽</small></span><em class="pop n" style="--d:2.4s">조건부 적용</em></li></ul><p class="up" style="--d:3.1s"><small>결론</small>판단 보류, 실적 확인 필요</p></div></div><h3>검토 에이전트</h3><p>제안요청서를 읽고 사업 내용, 일정, 참가 자격, 사업 적합성을 근거와 함께 정리합니다. 근거가 없으면 ‘확인 필요’로 남깁니다.</p></div>
 <div><div class="play" aria-hidden="true"><div class="s-prop"><p class="bar13"><i class="y" style="--d:0.3s"></i><i class="y" style="--d:0.6s"></i><i class="y" style="--d:0.9s"></i><i class="y" style="--d:1.2s"></i><i class="y" style="--d:1.5s"></i><i class="y" style="--d:1.8s"></i><i class="y" style="--d:2.1s"></i><i class="y" style="--d:2.4s"></i><i style="--d:2.7s"></i><i style="--d:3.0s"></i><i style="--d:3.3s"></i><i style="--d:3.6s"></i><i style="--d:3.9s"></i></p><p class="now"><span class="pass" style="--d:0.3s;--e:0.9s">자료 확인</span><span class="pass" style="--d:0.95s;--e:1.55s">지원 자격 확인</span><span class="pass" style="--d:1.6s;--e:2.35s">기술 계획</span><span class="last" style="--d:2.4s;--e:9s">계획 승인</span></p><p class="ask2 up" style="--d:3s">이 계획대로 제안서를 쓸까요?</p><p class="ask1 up" style="--d:3.8s">네, 진행해 주세요</p></div></div><h3>제안서 에이전트</h3><p>자료 확인부터 기술 계획, 예산, 작성, 제출 준비까지 13단계로 함께 씁니다. 단계마다 확인을 받고, 진행 내용은 내 컴퓨터에 저장합니다.</p></div>
@@ -279,7 +281,7 @@ document.querySelector('a[href="#help"]').addEventListener('click',()=>{document
 }
 { // screen switcher: one spring moves the screens and the tab marker; a drag can take it over at any moment
   const stage=document.querySelector('.stage'),track=stage.querySelector('.track'),slides=[...track.children],list=document.querySelector('.tabs'),tabs=[...list.querySelectorAll('button')],thumb=list.querySelector('.thumb'),say=document.querySelector('.say');
-  const words=['AI가 고친 곳을 문서 안에 표시합니다. 하나씩 유지하거나 취소하세요.','검토 에이전트가 제안요청서를 읽고 참가 자격과 확인할 일을 정리합니다.','표를 채우고 바로 차트를 만듭니다.','전화번호와 이메일을 찾아 어떻게 가려질지 미리 보여 줍니다.','틀린 요일, 번호 순서, 맞지 않는 금액을 찾아 고칠 곳을 알려 줍니다.','쓰던 문서에서 내용만 비워 다시 쓸 양식을 만듭니다.'];
+  const words=['AI가 고친 곳을 문서 안에 표시합니다. 하나씩 유지하거나 취소하세요.','왼쪽 메뉴에서 열면, 에이전트가 제안요청서를 검토합니다.','표를 채우고 바로 차트를 만듭니다.','전화번호와 이메일을 찾아 어떻게 가려질지 미리 보여 줍니다.','틀린 요일, 번호 순서, 맞지 않는 금액을 찾아 고칠 곳을 알려 줍니다.','쓰던 문서에서 내용만 비워 다시 쓸 양식을 만듭니다.'];
   const calm=matchMedia('(prefers-reduced-motion:reduce)'),last=slides.length-1;
   let x=0,v=0,to=0,at=0,step=1,raf=0,then=0,damp=1,drag=null;
   const measure=()=>{step=slides[1].offsetLeft-slides[0].offsetLeft;};
