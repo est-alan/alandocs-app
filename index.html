@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ko">
+<!-- 설치 파일은 Releases에 AlanDocs-Mac.dmg, AlanDocs-Windows-Setup.exe 이름으로 올립니다. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AlanDocs: AI가 고치고, 내가 정하는 한글 문서 편집기</title>
+<meta name="description" content="한글 파일을 열어 편집하는 Mac·Windows 앱입니다. AI가 고친 곳은 하나씩 보고 유지하거나 취소합니다.">
+<meta name="theme-color" content="#101d38">
+<meta property="og:title" content="AlanDocs">
+<meta property="og:description" content="AI가 고치고, 내가 정합니다.">
+<meta property="og:image" content="https://est-alan.github.io/alandocs-app/img/share.jpg">
+<meta property="og:url" content="https://est-alan.github.io/alandocs-app/">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light;--out:cubic-bezier(.23,1,.32,1);--inout:cubic-bezier(.77,0,.175,1);--night:#101d38;--ink:#131c2e;--sub:#4e5a70;--paper:#f3f6fb;--line:#d6deeb;--mint:#5be3a1;--ins:#0f6b3c;--insbg:#d2f3e0;--del:#b0241c;--delbg:#fcdedb;--blue:#2459c9}
+*,::before,::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+.in{width:min(73.75rem,100% - 2.5rem);margin-inline:auto}
+img,svg{display:block;max-width:100%}img{height:auto}
+a{color:inherit;text-underline-offset:.2em}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}.dark :focus-visible,.nav :focus-visible{outline-color:#fff}
+h1,h2,h3,p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}
+
+/* navigation: a translucent layer the page scrolls under */
+.nav{position:sticky;top:0;z-index:10;color:#fff;background:rgb(16 29 56/.74);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%)}
+.nav .in{display:flex;align-items:center;gap:1.75rem;min-height:3.75rem}
+.brand{display:flex;align-items:center;gap:.5rem;margin-inline-end:auto;font-size:1.1875rem;font-weight:700;letter-spacing:-.01em;text-decoration:none}
+.nav nav{display:flex;gap:1.5rem}.nav nav a{padding-block:.7rem;font-size:.9375rem;font-weight:500;letter-spacing:.005em;text-decoration:none}.nav nav a:hover{text-decoration:underline}
+
+/* buttons answer the press itself */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.125rem;padding:.6rem 1.5rem;border:0;border-radius:1rem;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .35s cubic-bezier(.2,.9,.3,1),background-color .2s;touch-action:manipulation}
+.btn:active{transform:scale(.96);transition-duration:.08s}
+.btn.main{background:var(--mint);color:#08240f}.btn.main:hover{background:#7aedb5}
+.btn.line{box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.45);color:#fff}.btn.line:hover{background:rgb(255 255 255/.1)}
+.btn.small{min-height:2.375rem;padding:.3rem 1rem;border-radius:.75rem;font-size:.9375rem;background:#fff;color:var(--night)}
+
+/* hero */
+.top{position:relative;overflow-x:clip;margin-top:-3.75rem;padding-top:3.75rem;color:#fff;background:linear-gradient(var(--night) calc(100% - 26rem),transparent 0)}
+.hero{position:relative;padding-block:clamp(3rem,7vw,5.5rem) clamp(2.5rem,5vw,4rem)}
+h1{font-size:clamp(2.625rem,7.6vw,5.75rem);line-height:1.12;letter-spacing:-.045em;font-weight:800}
+.lead{margin-top:1.5rem;max-width:31rem;font-size:clamp(1.0625rem,1.7vw,1.3125rem);line-height:1.6;color:#cbd6ea}
+.acts{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.meta{margin-top:1rem;font-size:.9375rem;letter-spacing:.005em;color:#a9b8d3}
+.art{position:absolute;z-index:0;top:.25rem;right:-7rem;width:min(44vw,34rem);pointer-events:none}
+.hero>:not(.art){position:relative;z-index:1}
+
+/* screen switcher */
+.stage{padding-block:0 .5rem;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage.held{cursor:grabbing}
+.track{display:flex;gap:1.5rem;will-change:transform}
+.track figure{flex:0 0 100%;margin:0;border-radius:clamp(.6rem,1.4vw,1.1rem);overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgb(19 28 46/.1),0 2rem 4.5rem -1.5rem rgb(16 29 56/.45)}
+.track img{width:100%;-webkit-user-drag:none}
+.tabs{position:relative;display:flex;width:max-content;max-width:100%;margin:1.75rem auto 0;padding:.3rem;border-radius:1.1rem;background:#dfe6f2;overflow-x:auto;scrollbar-width:none;color:var(--ink)}
+.tabs::-webkit-scrollbar{display:none}
+.thumb{position:absolute;left:0;top:.3rem;bottom:.3rem;width:1px;border-radius:.85rem;background:#fff;box-shadow:0 1px 4px rgb(16 29 56/.22);transform-origin:0 0}
+.tabs button{position:relative;flex:none;min-height:2.75rem;padding:.4rem 1.25rem;border:0;border-radius:.85rem;background:none;font-size:1rem;font-weight:600;cursor:pointer;touch-action:manipulation}
+.tabs button[aria-selected=false]{color:var(--sub)}.tabs button:active{opacity:.6}
+.say{max-width:36rem;min-height:3.5rem;margin:1rem auto 0;text-align:center;color:var(--sub)}
+
+/* sections */
+section{padding-top:clamp(5rem,11vw,9rem)}
+.head{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:1rem 3rem;align-items:end;margin-bottom:clamp(2rem,4vw,3.25rem)}
+h2{font-size:clamp(2rem,4.6vw,3.5rem);line-height:1.18;letter-spacing:-.04em;font-weight:800}
+.head p{font-size:clamp(1.0625rem,1.6vw,1.25rem);line-height:1.6;color:var(--sub)}
+h3{font-size:1.1875rem;line-height:1.4;letter-spacing:-.015em}
+.shot{width:100%;border-radius:clamp(.6rem,1.4vw,1.1rem);box-shadow:0 0 0 1px rgb(19 28 46/.1),0 1.75rem 4rem -1.75rem rgb(16 29 56/.35);background:#fff}
+.points{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.75rem 2rem;margin-top:clamp(2rem,4vw,3rem)}
+.points p{margin-top:.35rem;color:var(--sub);font-size:1rem}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.25rem clamp(1.5rem,4vw,3.5rem)}
+.two .shot{margin-bottom:1.25rem}.two p{color:var(--sub)}
+
+/* try it */
+.try{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);border-radius:1.5rem;overflow:hidden;background:var(--night);color:#fff}
+.sheet{margin:clamp(1rem,3vw,2.5rem);margin-inline-end:0;padding:clamp(1.5rem,4vw,3.25rem);border-radius:.4rem;background:#fff;color:#16181d;font-size:clamp(1.0625rem,1.7vw,1.3125rem);line-height:2}
+.sheet b{display:block;margin-bottom:.4em;font-size:1.2em;line-height:1.4;letter-spacing:-.02em}
+.sheet p+p{margin-top:.9em}
+del{color:var(--del);background:var(--delbg)}ins{color:var(--ins);background:var(--insbg);text-decoration:none}
+del,ins{padding-block:.1em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.pick{display:inline-flex;gap:.35rem;margin-inline:.35rem;vertical-align:middle}
+.pick button{display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:2px solid;border-radius:.75rem;background:#fff;color:var(--ins);cursor:pointer;transition:transform .35s cubic-bezier(.2,.9,.3,1);touch-action:manipulation}
+.pick button:last-child{color:var(--del)}.pick button:active{transform:scale(.88);background:#eef2f8;transition-duration:.08s}
+.pick svg{width:1.15rem;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.done{animation:settle .4s ease-out}@keyframes settle{from{background:var(--insbg)}to{background:transparent}}
+.ask{display:flex;flex-direction:column;align-items:flex-start;gap:1rem;padding:clamp(1.5rem,3.5vw,3rem)}
+.ask q{quotes:none;padding:.8rem 1.1rem;border-radius:1.1rem 1.1rem .3rem 1.1rem;background:#2a3d66;font-weight:500}
+.ask p{color:#cbd6ea}.ask output{font-size:1.25rem;font-weight:700;letter-spacing:-.02em}
+.ask .btn[hidden]{display:none}
+
+.rows>li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:.25rem 3rem;padding-block:1.35rem;border-top:1px solid var(--line)}
+.rows>li:last-child{border-bottom:1px solid var(--line)}.rows p{color:var(--sub)}
+
+/* features: one at a time, each played once on a stage. The resting styles are the finished
+   picture; the animations only lead up to it, so nothing is lost when motion is off. */
+.show{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(1.5rem,5vw,4.5rem);align-items:center}
+.names{display:flex;flex-direction:column;align-items:flex-start}
+.names button{position:relative;flex:none;padding:.55rem 0;border:0;background:none;font-size:clamp(1.25rem,2.1vw,1.625rem);font-weight:700;letter-spacing:-.03em;color:#66728a;cursor:pointer;white-space:nowrap;transition:color .2s ease;touch-action:manipulation}
+.names [aria-selected=true]{color:var(--ink)}
+.names i{position:absolute;left:0;right:0;bottom:.3rem;height:3px;border-radius:2px;background:#23a566;opacity:0;transform-origin:0 50%}
+.names [aria-selected=true] i{opacity:1}
+.auto .names [aria-selected=true] i{animation:fill 5.5s linear both}.rest .names i{animation-play-state:paused!important}
+.scenes{position:relative;display:grid}
+.scene{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .25s var(--out),visibility 0s .25s}.scene.on{visibility:visible;opacity:1;transition-delay:0s}
+.play{display:grid;place-items:center;height:clamp(18rem,38vw,28rem);border-radius:1.75rem;overflow:hidden;background:#dfe7f5}
+.scene>p{margin-top:1.25rem;padding-right:5.5rem;font-size:clamp(1.0625rem,1.6vw,1.25rem);line-height:1.5;color:var(--sub);min-height:3em}
+.hold{position:absolute;right:0;bottom:1.1rem;min-height:2.75rem;padding:.3rem .9rem;border:0;border-radius:.8rem;background:#dfe7f5;font-size:.9375rem;font-weight:600;cursor:pointer;transition:transform .16s var(--out)}.hold:active{transform:scale(.97)}
+.play p{margin:0}.play ins{white-space:nowrap}
+.s-ai{display:grid;gap:1rem;width:min(82%,25rem);font-size:clamp(1.0625rem,2vw,1.375rem)}
+.ask1{justify-self:end;padding:.7rem 1.1rem;border-radius:1.2rem 1.2rem .3rem 1.2rem;background:var(--night);color:#fff;font-weight:600}
+.paper{padding:1.4rem 1.6rem;border-radius:.6rem;background:#fff;line-height:1.9}.old{position:relative;color:var(--del)}.old i{position:absolute;left:0;right:0;top:52%;height:2px;background:var(--del);transform-origin:0 50%}
+.yes{justify-self:start;display:flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:.9rem;background:#5be3a1;color:#08240f;font-weight:700}.yes svg{width:1.2rem;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.s-chk{position:relative;display:grid;gap:1.75rem;width:min(84%,27rem);padding:2rem 1.75rem;border-radius:.8rem;background:#fff;overflow:hidden}
+.row{display:grid;gap:.15rem;font-size:clamp(1.25rem,2.8vw,1.875rem);line-height:1.4;font-variant-numeric:tabular-nums;white-space:nowrap}.row>span{font-size:1rem;color:var(--sub)}.row b{font-weight:700}
+.swap{display:inline-grid;justify-items:start}.swap>*{grid-area:1/1}.swap ins{padding-block:0}.swap s{opacity:0;text-decoration:none}
+.scan{position:absolute;inset:0;border-bottom:3px solid #23a566;background:linear-gradient(transparent 60%,rgb(35 165 102/.16));opacity:0}
+.s-tab{display:flex;align-items:flex-end;gap:clamp(1rem,3.5vw,2.75rem);width:min(86%,31rem);height:62%}.s-tab table{flex:1;border-collapse:collapse;background:#fff;font-size:clamp(1rem,2vw,1.375rem);font-variant-numeric:tabular-nums}
+.s-tab td{padding:.5em .8em;border-bottom:1px solid var(--line)}.s-tab td+td{text-align:right}.tot td{background:var(--insbg);color:var(--ins);font-weight:700;border:0}
+.bars{display:flex;align-items:flex-end;gap:.5rem;height:100%}.bars i{width:clamp(1.6rem,4vw,2.9rem);background:var(--blue);border-radius:.35rem .35rem 0 0}.bars i:last-child{background:#23a566}
+.play .s-ga{display:flex;align-items:baseline;gap:.22em;font:400 clamp(3rem,8.2vw,6.25rem)/1.2 "AppleMyungjo","Batang",serif}.s-ga b{font-family:system-ui,sans-serif;font-weight:800}.it{color:var(--blue)}.it i{display:inline-block;font-style:normal;transform:skewX(-12deg)}.un{position:relative}.un i{position:absolute;left:0;right:0;bottom:0;height:.05em;background:currentColor;transform-origin:0 50%}.s-ga em{font-style:normal;color:var(--del)}
+.s-pg{display:grid;place-items:center}.pg{grid-area:1/1;display:grid;align-content:space-between;width:clamp(9.5rem,20vw,13.5rem);aspect-ratio:.72;padding:1.1rem 1.2rem;background:#fff;box-shadow:0 .8rem 2rem -.8rem rgb(16 29 56/.4)}
+.pg small{font-size:.8125rem;line-height:1.3;color:var(--sub)}.pg .n{text-align:center}.ft{border-top:1px solid #9aa8bf}.cols{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}.cols span{height:clamp(5rem,12vw,8.5rem);background:repeating-linear-gradient(#b3bfd3 0 3px,transparent 3px 11px)}
+.pg.l{transform:translateX(-68%) rotate(-6deg)}.pg.r{transform:translateX(68%) rotate(6deg)}.pg.m{position:relative;z-index:1}
+.s-doc{display:flex;align-items:center;gap:clamp(.4rem,1.4vw,1rem)}.s-doc span{display:grid;place-items:end center;width:clamp(3.2rem,9vw,6rem);aspect-ratio:.76;padding-bottom:.9em;border-radius:.4rem 1.4rem .4rem .4rem;background:#fff;font-size:clamp(.875rem,1.8vw,1.1875rem);font-weight:700}.s-doc svg{width:clamp(1.6rem,4vw,3rem);fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.s-doc .pdf{background:var(--night);color:#fff}
+.s-obj{position:relative;width:min(80%,26rem);aspect-ratio:2}.s-obj>*{position:absolute}.sq{left:0;top:18%;width:32%;aspect-ratio:1;border-radius:.9rem;background:var(--blue)}.ci{left:22%;top:34%;width:32%;aspect-ratio:1;border-radius:50%;background:rgb(91 227 161/.92)}.s-obj svg{left:58%;top:22%;width:29%;overflow:visible;fill:none;stroke:var(--ink);stroke-width:5;stroke-linejoin:round}.s-obj em{right:0;top:4%;font:italic 400 clamp(1.75rem,4.5vw,3rem)/1 Georgia,serif}
+.s-frm{width:min(82%,25rem);padding:1.25rem 1.75rem;border-radius:.8rem;background:#fff;font-size:clamp(1.0625rem,2vw,1.375rem)}.s-frm div{display:grid;grid-template-columns:5.5rem 1fr;padding-block:.9rem}.s-frm div+div{border-top:1px solid var(--line)}.s-frm dt{color:var(--sub)}.s-frm dd{font-weight:700}.s-frm ins{background:none;color:var(--del)}
+.more{margin-top:2.5rem}.all{columns:4;column-gap:2.25rem;padding-block:.75rem 1rem}.all>div{break-inside:avoid;padding-bottom:1.75rem}.all h3{margin-bottom:.3rem}.all li{padding-block:.2rem;font-size:.9375rem;line-height:1.5;color:var(--sub)}
+@media(prefers-reduced-motion:no-preference){
+.on .up{animation:up .6s var(--out) var(--d,0s) backwards}.on .pop{animation:pop .5s var(--out) var(--d,0s) backwards}
+.on .wipe{animation:wipe .7s var(--inout) var(--d,0s) backwards}.on .slide{animation:slide .7s var(--out) var(--d,0s) backwards}
+.on :is(.old,.un) i{animation:fill .45s var(--inout) var(--d,0s) backwards}
+.on .bars i{animation:rise .8s var(--out) var(--d,0s) backwards}
+.on .swap s{animation:leave .3s var(--out) var(--d,0s) backwards}.on .swap ins{animation:arrive .45s var(--out) calc(var(--d,0s) + .12s) backwards}
+.on .scan{animation:scan 2.2s var(--inout) .6s backwards}
+.on .pg.l,.on .pg.r{animation:stack .9s var(--inout) .5s backwards}.on .pg.m{animation:up .6s var(--out) backwards}
+.on .ci{animation:over .9s var(--inout) .5s backwards}
+.still *{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.hold{display:none}}
+@keyframes up{from{opacity:0;transform:translateY(1.25rem)}}
+@keyframes pop{from{opacity:0;transform:scale(.92)}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes slide{from{opacity:0;transform:translateX(-35%) scale(.95)}}
+@keyframes fill{from{transform:scaleX(0)}}
+@keyframes rise{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes leave{from{opacity:1}to{opacity:0;transform:translateY(-.5em)}}
+@keyframes arrive{from{opacity:0;transform:translateY(.5em)}}
+@keyframes scan{0%{opacity:1;transform:translateY(-100%)}85%{opacity:1}100%{opacity:0;transform:none}}
+@keyframes stack{from{transform:none;opacity:0}30%{opacity:1}}
+@keyframes over{from{opacity:0;transform:translate(120%,-30%)}30%{opacity:1}}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{padding-block:1.15rem;font-size:1.125rem;font-weight:700;letter-spacing:-.015em;cursor:pointer}details p{padding-bottom:1.35rem;max-width:42rem;color:var(--sub)}
+footer{margin-top:clamp(5rem,11vw,9rem);padding-block:2.5rem 3rem;border-top:1px solid var(--line);font-size:.9375rem;letter-spacing:.005em;color:var(--sub)}footer p+p{margin-top:.4rem}
+
+@media(max-width:56rem){.show{grid-template-columns:minmax(0,1fr)}.names{flex-direction:row;gap:1.35rem;overflow-x:auto;scrollbar-width:none;margin-inline:-1.25rem;padding-inline:1.25rem}.names::-webkit-scrollbar{display:none}.all{columns:2}.head,.try,.rows>li{grid-template-columns:minmax(0,1fr)}.points{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet{margin-inline-end:clamp(1rem,3vw,2.5rem);margin-bottom:0}.art{top:auto;bottom:0;right:-9rem;opacity:.5}}
+@media(max-width:40rem){.nav nav{display:none}.two,.points{grid-template-columns:minmax(0,1fr)}.top{background:linear-gradient(var(--night) calc(100% - 15rem),transparent 0)}.all{columns:1}.s-ai{gap:.65rem}.paper{padding:1rem 1.25rem;line-height:1.75}.pg{width:7.5rem;padding:.8rem .85rem}.pg.l{transform:translateX(-52%) rotate(-6deg)}.pg.r{transform:translateX(52%) rotate(6deg)}.tabs{margin-inline:0;width:auto}.tabs button{padding-inline:1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.pick button{transition:none}.btn:active,.pick button:active{transform:none;opacity:.7}.done{animation:none}}
+@media(prefers-reduced-transparency:reduce){.nav{background:var(--night);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(prefers-contrast:more){:root{--sub:#2c3547;--line:#6b768a}.nav{background:var(--night);border-bottom:1px solid #fff}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="in"><a class="brand" href="#top"><img src="img/logo.svg" width="36" height="36" alt="">AlanDocs</a>
+<nav aria-label="메뉴"><a href="#hwp">한글 편집</a><a href="#ai">AI 수정</a><a href="#check">점검</a><a href="#privacy">개인정보</a><a href="#features">기능</a><a href="#faq">질문</a></nav>
+<a class="btn small" id="get" href="#top">내려받기</a></div></header>
+
+<main>
+<div class="top" id="top">
+<div class="in hero dark">
+<svg class="art" viewBox="190 170 620 680" aria-hidden="true"><g transform="rotate(-14 430 480)"><rect x="270" y="235" width="330" height="470" rx="64" fill="#24385f"/></g><g transform="rotate(10 570 550)"><rect x="404" y="322" width="330" height="470" rx="64" fill="#5be3a1"/><path d="M476 434h174M476 487h174M476 540h108" fill="none" stroke="#101d38" stroke-width="20" stroke-linecap="round"/></g></svg>
+<h1>AI가 고치고,<br>내가 정합니다.</h1>
+<p class="lead">한글 파일(.hwp, .hwpx)을 열어 편집하는 앱입니다. AI가 고친 곳은 하나씩 보고 유지하거나 취소합니다.</p>
+<div class="acts"><a class="btn main" data-get="mac" href="https://github.com/est-alan/alandocs-app/releases/latest/download/AlanDocs-Mac.dmg">Mac용 내려받기</a><a class="btn line" data-get="win" href="https://github.com/est-alan/alandocs-app/releases/latest/download/AlanDocs-Windows-Setup.exe">Windows용 내려받기</a></div>
+<p class="meta">Windows 10·11, macOS 12 이상(Apple Silicon) · <a href="#help">설치 도움말</a></p>
+</div>
+<div class="in" id="show">
+<div class="stage"><div class="track">
+<figure id="s0" role="tabpanel" aria-labelledby="t0"><img src="img/ai.webp" width="2200" height="1372" draggable="false" alt="제안서에 AI가 고친 곳이 빨간색과 초록색으로 표시되고, 오른쪽 AI 도우미에 유지와 취소 단추가 있는 화면"></figure>
+<figure id="s1" role="tabpanel" aria-labelledby="t1"><img src="img/table.webp" width="2200" height="1372" draggable="false" alt="표와 그 숫자로 만든 막대 차트가 있는 문서"></figure>
+<figure id="s2" role="tabpanel" aria-labelledby="t2"><img src="img/privacy.webp" width="2200" height="1372" draggable="false" alt="문서에서 전화번호와 이메일을 찾아 가림 미리보기를 보여 주는 화면"></figure>
+<figure id="s3" role="tabpanel" aria-labelledby="t3"><img src="img/date.webp" width="2200" height="1372" draggable="false" alt="요일이 틀린 날짜를 찾아 수정 전후를 보여 주는 화면"></figure>
+<figure id="s4" role="tabpanel" aria-labelledby="t4"><img src="img/form.webp" width="2200" height="1372" draggable="false" alt="원본 문서와 입력란이 있는 양식을 나란히 보여 주는 화면"></figure>
+</div></div>
+<div class="tabs" role="tablist" aria-label="기능 화면"><span class="thumb" aria-hidden="true"></span>
+<button role="tab" id="t0" aria-controls="s0" aria-selected="true">AI 수정</button><button role="tab" id="t1" aria-controls="s1" aria-selected="false" tabindex="-1">표와 차트</button><button role="tab" id="t2" aria-controls="s2" aria-selected="false" tabindex="-1">개인정보 점검</button><button role="tab" id="t3" aria-controls="s3" aria-selected="false" tabindex="-1">문서 점검</button><button role="tab" id="t4" aria-controls="s4" aria-selected="false" tabindex="-1">양식 만들기</button></div>
+<p class="say" aria-live="polite">AI가 고친 곳을 문서 안에 표시합니다. 하나씩 유지하거나 취소하세요.</p>
+</div>
+</div>
+
+<section id="hwp"><div class="in">
+<div class="head"><h2>한글 문서,<br>쓰던 대로 고칩니다.</h2><p>쪽 모양을 보면서 바로 고칩니다. 메뉴 이름과 단축키가 익숙해서 새로 배울 것이 적습니다.</p></div>
+<img class="shot" src="img/edit.webp" width="2112" height="1656" loading="lazy" alt="AlanDocs의 표 도구와 제안서 편집 화면">
+<ul class="points">
+<li><h3>원래 형식으로 저장</h3><p>.hwp는 .hwp로, .hwpx는 .hwpx로 저장합니다. PDF로도 저장합니다.</p></li>
+<li><h3>표에서 차트까지</h3><p>셀을 합치고, 합계를 계산하고, 표의 숫자로 차트를 만듭니다.</p></li>
+<li><h3>긴 문서 정리</h3><p>차례, 각주, 머리말, 쪽 번호, 단, 수식을 넣습니다.</p></li>
+<li><h3>문서 암호</h3><p>암호를 걸어 저장하고, 암호가 있는 문서를 엽니다.</p></li>
+</ul></div></section>
+
+<section id="ai"><div class="in">
+<div class="head"><h2>고친 곳마다<br>물어봅니다.</h2><p>지운 글은 빨간색, 새 글은 초록색입니다. 확인하지 않은 수정은 저장되지 않습니다. 아래에서 직접 눌러 보세요.</p></div>
+<div class="try dark">
+<div class="sheet" id="sheet"><b>1. 사업 개요</b><p>시민이 많이 찾는 도서관 3곳에 무인 대출기를 놓고 통합 예약 시스템을 <span data-old="만들려고 합니다" data-new="구축하고자 함"></span>.</p><b style="margin-top:1em">2. 추진 일정</b><p>계약일로부터 <span data-old="8개월 안에 구축을 마칩니다" data-new="6개월 이내에 구축을 완료함"></span>.</p></div>
+<div class="ask"><q>공문서 문체로 다듬고 구축 기간은 6개월로 맞춰 줘</q><output id="left" aria-live="polite">확인할 곳 2개</output><p>✓는 유지, ✕는 취소입니다.</p><button class="btn small" id="again" hidden>처음부터 다시</button></div>
+</div></div></section>
+
+<section id="check"><div class="in">
+<div class="head"><h2>보내기 전에<br>한 번 더.</h2><p>놓치기 쉬운 것을 찾아 줍니다. 가릴지, 고칠지는 직접 정합니다.</p></div>
+<div class="two">
+<div><img class="shot" src="img/privacy-panel.webp" width="804" height="1110" loading="lazy" alt="전화번호 원문과 가림 미리보기"><h3>개인정보</h3><p>전화번호와 이메일 등을 찾아 어떻게 가려질지 보여 줍니다.</p></div>
+<div><img class="shot" src="img/date-panel.webp" width="804" height="1110" loading="lazy" alt="요일이 틀린 날짜의 수정 전후"><h3>날짜와 표기</h3><p>요일이 틀린 날짜, 맞지 않는 번호와 금액 등을 찾습니다.</p></div>
+</div></div></section>
+
+<section id="privacy"><div class="in">
+<div class="head"><h2>문서는<br>내 컴퓨터에.</h2><p>AI는 필요할 때만 연결합니다. 연결하지 않아도 편집과 점검을 쓸 수 있습니다.</p></div>
+<ul class="rows">
+<li><h3>열기와 저장</h3><p>문서는 내 컴퓨터에서 열고 저장합니다.</p></li>
+<li><h3>ChatGPT를 연결하면</h3><p>쓰던 ChatGPT 구독으로 로그인합니다. 부탁한 내용과 필요한 문서 내용이 OpenAI로 전송됩니다. 웹 검색은 끌 수 있습니다.</p></li>
+<li><h3>Ollama를 연결하면</h3><p>내 컴퓨터에서 도는 AI를 씁니다. 문서 내용이 AI 회사로 나가지 않습니다.</p></li>
+<li><h3>로그인 정보</h3><p>Mac은 키체인에, Windows는 Windows 데이터 보호 기능으로 암호화해 보관합니다.</p></li>
+</ul></div></section>
+
+<section id="features"><div class="in">
+<div class="head"><h2>지금 할 수 있는 일</h2></div>
+<div class="show">
+<div class="names" role="tablist" aria-label="기능"><button role="tab" id="f0" aria-controls="p0" aria-selected="true">AI 도우미<i></i></button><button role="tab" id="f1" aria-controls="p1" aria-selected="false" tabindex="-1">점검과 보안<i></i></button><button role="tab" id="f2" aria-controls="p2" aria-selected="false" tabindex="-1">표와 차트<i></i></button><button role="tab" id="f3" aria-controls="p3" aria-selected="false" tabindex="-1">양식<i></i></button><button role="tab" id="f4" aria-controls="p4" aria-selected="false" tabindex="-1">글자와 문단<i></i></button><button role="tab" id="f5" aria-controls="p5" aria-selected="false" tabindex="-1">쪽과 긴 문서<i></i></button><button role="tab" id="f6" aria-controls="p6" aria-selected="false" tabindex="-1">그림과 개체<i></i></button><button role="tab" id="f7" aria-controls="p7" aria-selected="false" tabindex="-1">파일<i></i></button></div>
+<div class="scenes">
+<div class="scene on" role="tabpanel" id="p0" aria-labelledby="f0"><div class="play" aria-hidden="true"><div class="s-ai"><p class="ask1 up" style="--d:0.1s">공문서 문체로 고쳐 줘</p><p class="paper up" style="--d:0.5s">통합 예약 시스템을<br><span class="old">만들려고 합니다<i style="--d:1.3s"></i></span><br><ins class="wipe" style="--d:1.8s">구축하고자 함</ins></p><p class="yes pop" style="--d:2.6s"><svg viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></svg>유지</p></div></div><p>부탁하면 고치고, 웹과 내 폴더에서 찾아 답합니다.</p></div>
+<div class="scene" role="tabpanel" id="p1" aria-labelledby="f1"><div class="play" aria-hidden="true"><div class="s-chk"><p class="row"><span>전화번호</span><b class="swap"><s style="--d:1.5s">010-0000-1234</s><ins style="--d:1.5s">***-****-****</ins></b></p><p class="row"><span>날짜</span><b>2027-01-15 <b class="swap day"><s style="--d:2.4s">(목)</s><ins style="--d:2.4s">(금)</ins></b></b></p><i class="scan"></i></div></div><p>개인정보를 가리고, 틀린 날짜와 금액을 찾습니다.</p></div>
+<div class="scene" role="tabpanel" id="p2" aria-labelledby="f2"><div class="play" aria-hidden="true"><div class="s-tab"><table><tr class="up" style="--d:0.1s"><td>1분기</td><td>320</td></tr><tr class="up" style="--d:0.22s"><td>2분기</td><td>410</td></tr><tr class="up" style="--d:0.33999999999999997s"><td>3분기</td><td>560</td></tr><tr class="up tot" style="--d:0.9s"><td>합계</td><td>1,290</td></tr></table><div class="bars"><i style="height:57%;--d:1.40s"></i><i style="height:73%;--d:1.52s"></i><i style="height:100%;--d:1.64s"></i></div></div></div><p>표를 채우고, 합계를 내고, 차트를 그립니다.</p></div>
+<div class="scene" role="tabpanel" id="p3" aria-labelledby="f3"><div class="play" aria-hidden="true"><dl class="s-frm"><div><dt>사업명</dt><dd class="swap"><s style="--d:0.9s">스마트 도서관</s><ins style="--d:0.9s">[내용 입력]</ins></dd></div><div><dt>담당자</dt><dd class="swap"><s style="--d:1.25s">김하늘</s><ins style="--d:1.25s">[내용 입력]</ins></dd></div><div><dt>기간</dt><dd class="swap"><s style="--d:1.6s">6개월</s><ins style="--d:1.6s">[내용 입력]</ins></dd></div></dl></div><p>쓰던 문서에서 내용만 비워 다시 씁니다.</p></div>
+<div class="scene" role="tabpanel" id="p4" aria-labelledby="f4"><div class="play" aria-hidden="true"><p class="s-ga"><span class="up" style="--d:0.1s">가</span><b class="up" style="--d:0.4s">가</b><span class="up it" style="--d:0.7s"><i>가</i></span><span class="up un" style="--d:1s">가<i style="--d:1.4s"></i></span><em class="up" style="--d:1.7s">家</em></p></div><p>글자와 문단 모양, 스타일, 한자를 바꿉니다.</p></div>
+<div class="scene" role="tabpanel" id="p5" aria-labelledby="f5"><div class="play" aria-hidden="true"><div class="s-pg"><div class="pg l"><small>머리말</small><div class="cols"><span></span><span></span></div><div class="ft"><small>1) 각주</small></div><small class="n">- 1 -</small></div><div class="pg r"><small>머리말</small><div class="cols"><span></span><span></span></div><div class="ft"><small>3) 각주</small></div><small class="n">- 3 -</small></div><div class="pg m"><small>머리말</small><div class="cols"><span></span><span></span></div><div class="ft"><small>2) 각주</small></div><small class="n">- 2 -</small></div></div></div><p>머리말, 각주, 차례, 단으로 긴 문서를 정리합니다.</p></div>
+<div class="scene" role="tabpanel" id="p6" aria-labelledby="f6"><div class="play" aria-hidden="true"><div class="s-obj"><i class="sq pop" style="--d:0.1s"></i><i class="ci"></i><svg class="wipe" style="--d:1.2s" viewBox="0 0 100 90"><path d="M50 6L94 84H6z"/></svg><em class="up" style="--d:1.7s">x²</em></div></div><p>그림, 도형, 글상자, 수식을 넣습니다.</p></div>
+<div class="scene" role="tabpanel" id="p7" aria-labelledby="f7"><div class="play" aria-hidden="true"><div class="s-doc"><span class="up" style="--d:0.1s">hwp</span><span class="up" style="--d:0.18s">hwpx</span><span class="up" style="--d:0.26s">docx</span><svg class="wipe" style="--d:0.8s" viewBox="0 0 48 24"><path d="M3 12h40M34 4l9 8-9 8"/></svg><span class="pdf slide" style="--d:1.2s">PDF</span></div></div><p>한글과 워드 문서를 열고, PDF로 저장합니다.</p></div>
+<button class="hold" type="button">멈춤</button>
+</div></div>
+<details class="more"><summary>전체 기능 보기</summary><div class="all"><div><h3>AI 도우미</h3><ul><li>문장 다듬기, 내용 수정, 표와 서식 편집</li><li>고친 곳마다 유지 또는 취소</li><li>웹에서 찾아 출처 링크와 함께 답하기(ChatGPT)</li><li>내 컴퓨터 폴더에서 찾아 출처와 함께 답하기</li><li>문서 내용 질문, 신청서 빈칸 채우기</li><li>제안요청서 검토, 제안서 작성</li><li>ChatGPT 또는 Ollama 연결</li></ul></div><div><h3>점검과 보안</h3><ul><li>주민등록번호, 전화번호, 이메일, 여권·계좌 번호 가리기</li><li>날짜와 요일, 번호 순서, 숫자와 한글 금액 확인</li><li>문서 암호, 배포용 문서, 문서 보안 설정</li></ul></div><div><h3>표와 차트</h3><ul><li>표 만들기, 그리기, 나누기, 붙이기</li><li>셀 합치기, 나누기, 테두리와 배경</li><li>합계, 평균, 곱, 계산식</li><li>문자열과 표 서로 바꾸기, 표로 차트 만들기</li></ul></div><div><h3>양식</h3><ul><li>완성된 문서를 빈 양식으로 만들기</li><li>비울 곳과 남길 곳을 미리 보며 고르기</li></ul></div><div><h3>글자와 문단</h3><ul><li>글자 모양, 문단 모양, 스타일, 모양 복사</li><li>문단 번호, 글머리표, 개요</li><li>한자 변환, 문자표, 덧말, 글자 겹치기</li><li>찾아 바꾸기, 빠른 교정, 맞춤법(한국어는 Mac만)</li></ul></div><div><h3>쪽과 긴 문서</h3><ul><li>편집 용지, 머리말/꼬리말, 쪽 번호, 바탕쪽</li><li>차례, 각주, 미주, 메모, 단, 구역</li><li>책갈피, 상호 참조, 하이퍼링크, 메일 머지</li><li>라벨, 원고지(한컴 한글 필요)</li></ul></div><div><h3>그림과 개체</h3><ul><li>그림, 사진, 도형, 글상자</li><li>글맵시, 수식, 캡션</li><li>그림에서 글자 가져오기</li></ul></div><div><h3>파일</h3><ul><li>한글 문서(.hwp, .hwpx) 열기, 편집, 저장</li><li>워드 문서(.docx) 열기, 편집</li><li>PDF로 저장, 인쇄</li><li>문서마당 서식으로 새 문서 만들기</li></ul></div></div></details>
+</div></section>
+
+<section id="faq"><div class="in">
+<div class="head"><h2>자주 묻는 질문</h2></div>
+<div>
+<details id="help"><summary>설치하거나 처음 열 때 경고가 나와요</summary><p><b>Mac:</b> 받은 파일을 열어 앱을 응용 프로그램 폴더로 옮깁니다. 앱이 열리지 않으면 한 번 열어 본 뒤 시스템 설정의 개인정보 보호 및 보안에서 ‘그래도 열기’를 누르세요.</p><p><b>Windows:</b> 받은 파일을 실행합니다. 경고 창이 뜨면 ‘추가 정보’를 누른 뒤 ‘실행’을 누르세요.</p></details>
+<details><summary>한컴 한글이 설치되어 있어야 하나요?</summary><p>한컴 한글의 글꼴, 라벨, 원고지는 한컴 한글이 설치된 컴퓨터에서만 쓸 수 있습니다. 글꼴이 없으면 문서가 조금 다르게 보일 수 있습니다.</p></details>
+<details><summary>Mac과 Windows에서 똑같이 되나요?</summary><p>대부분 같습니다. 한국어 맞춤법 검사는 지금 Mac에서만 됩니다.</p></details>
+<details><summary>엑셀이나 PDF도 고칠 수 있나요?</summary><p>아니요. 한글 문서를 위한 앱입니다. 워드 문서(.docx)는 열어 고칠 수 있고, 한글 문서를 PDF로 저장할 수 있습니다.</p></details>
+</div></div></section>
+</main>
+
+<footer><div class="in"><p>© 2026 ESTsoft</p><p>화면 속 문서와 이름, 연락처, AI 답변은 예시입니다.</p><p>한글과 한컴오피스는 한글과컴퓨터의 제품입니다. AlanDocs는 한글과컴퓨터와 관련이 없습니다.</p></div></footer>
+
+<script>
+document.querySelector('a[href="#help"]').addEventListener('click',()=>{document.getElementById('help').open=true;});
+{ // the visitor's computer
+  const ua=navigator.userAgent,os=/Windows/.test(ua)?'win':/Macintosh/.test(ua)&&navigator.maxTouchPoints<2?'mac':'';
+  if(os){const acts=document.querySelector('.acts'),mine=acts.querySelector(`[data-get=${os}]`);acts.prepend(mine);document.getElementById('get').href=mine.href;for(const a of acts.children)a.className='btn '+(a===mine?'main':'line');}
+}
+{ // screen switcher: one spring moves the screens and the tab marker; a drag can take it over at any moment
+  const stage=document.querySelector('.stage'),track=stage.querySelector('.track'),slides=[...track.children],list=document.querySelector('.tabs'),tabs=[...list.querySelectorAll('button')],thumb=list.querySelector('.thumb'),say=document.querySelector('.say');
+  const words=['AI가 고친 곳을 문서 안에 표시합니다. 하나씩 유지하거나 취소하세요.','표를 채우고 바로 차트를 만듭니다.','전화번호와 이메일을 찾아 어떻게 가려질지 미리 보여 줍니다.','틀린 요일, 번호 순서, 맞지 않는 금액을 찾아 고칠 곳을 알려 줍니다.','쓰던 문서에서 내용만 비워 다시 쓸 양식을 만듭니다.'];
+  const calm=matchMedia('(prefers-reduced-motion:reduce)'),last=slides.length-1;
+  let x=0,v=0,to=0,at=0,step=1,raf=0,then=0,damp=1,drag=null;
+  const measure=()=>{step=slides[1].offsetLeft-slides[0].offsetLeft;};
+  const draw=()=>{track.style.transform=`translate3d(${x}px,0,0)`;const p=Math.min(last,Math.max(0,-x/step)),i=Math.min(last-1,Math.floor(p)),f=p-i,a=tabs[i],b=tabs[i+1];
+    thumb.style.width=a.offsetWidth+(b.offsetWidth-a.offsetWidth)*f+'px';thumb.style.transform=`translateX(${a.offsetLeft+(b.offsetLeft-a.offsetLeft)*f}px)`;};
+  const tick=now=>{let dt=Math.min(.032,(now-then)/1000);then=now;const w=2*Math.PI/.4;for(let n=0;n<4;n++){const h=dt/4;v+=(-w*w*(x-to)-2*damp*w*v)*h;x+=v*h;}
+    if(Math.abs(x-to)<.3&&Math.abs(v)<4){x=to;v=0;raf=0;draw();return;}draw();raf=requestAnimationFrame(tick);};
+  const run=()=>{if(calm.matches){x=to;v=0;draw();track.animate([{opacity:.2},{opacity:1}],200);return;}if(!raf){then=performance.now();raf=requestAnimationFrame(tick);}};
+  const go=(i,flick)=>{at=i;to=-i*step;damp=flick?.85:1;tabs.forEach((t,n)=>{t.setAttribute('aria-selected',n===i);t.tabIndex=n===i?0:-1;slides[n].inert=n!==i;});say.textContent=words[i];
+    const t=tabs[i];list.scrollTo({left:t.offsetLeft-(list.clientWidth-t.offsetWidth)/2,behavior:calm.matches?'auto':'smooth'});run();};
+  tabs.forEach((t,i)=>{t.addEventListener('click',()=>go(i));t.addEventListener('keydown',e=>{const n={ArrowRight:(i+1)%tabs.length,ArrowLeft:(i+last)%tabs.length,Home:0,End:last}[e.key];if(n===undefined)return;e.preventDefault();go(n);tabs[n].focus({preventScroll:true});});});
+  stage.addEventListener('pointerdown',e=>{if(e.button||drag)return;cancelAnimationFrame(raf);raf=0;drag={id:e.pointerId,x0:e.clientX,y0:e.clientY,from:x,on:false,path:[[e.timeStamp,e.clientX]]};});
+  addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const d=e.clientX-drag.x0;
+    if(!drag.on){if(Math.abs(d)<10)return;drag.on=true;drag.x0+=Math.sign(d)*10;stage.setPointerCapture(e.pointerId);stage.classList.add('held');}
+    drag.path.push([e.timeStamp,e.clientX]);if(drag.path.length>6)drag.path.shift();
+    let n=drag.from+e.clientX-drag.x0;const min=-last*step,over=n>0?n:n<min?n-min:0;if(over)n=(n>0?0:min)+over*step*.55/(step+.55*Math.abs(over));x=n;draw();});
+  const drop=e=>{if(!drag||e.pointerId!==drag.id)return;const {on,path}=drag;drag=null;stage.classList.remove('held');if(!on){run();return;}
+    const [t0,a]=path[0],[t1,b]=path[path.length-1];v=e.type==='pointerup'&&e.timeStamp-t1<80&&t1>t0?(b-a)/(t1-t0)*1000:0;
+    const land=x+v/1000*.998/(1-.998);let i=Math.round(-land/step);i=Math.min(at+1,Math.max(at-1,i));go(Math.min(last,Math.max(0,i)),Math.abs(v)>200);};
+  addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+  new ResizeObserver(()=>{measure();x=to=-at*step;v=0;draw();}).observe(stage);measure();draw();slides.forEach((s,n)=>s.inert=n!==0);
+}
+{ // features: plays through on its own while on screen, until the visitor picks one or presses 멈춤
+  const box=document.getElementById('features'),list=box.querySelector('.names'),tabs=[...list.children],scenes=[...box.querySelectorAll('.scene')],hold=box.querySelector('.hold'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+  let at=0;
+  const go=(i,still)=>{at=i;tabs.forEach((t,n)=>{t.setAttribute('aria-selected',n===i);t.tabIndex=n===i?0:-1;scenes[n].classList.toggle('on',n===i);scenes[n].classList.toggle('still',!!still);});
+    const t=tabs[i];if(list.scrollWidth>list.clientWidth)list.scrollTo({left:t.offsetLeft-(list.clientWidth-t.offsetWidth)/2,behavior:calm.matches||still?'auto':'smooth'});};
+  const auto=on=>{box.classList.toggle('auto',on);hold.textContent=on?'멈춤':'재생';};
+  tabs.forEach((t,i)=>{t.addEventListener('click',()=>{auto(false);go(i);});
+    t.querySelector('i').addEventListener('animationend',()=>{if(box.classList.contains('auto'))go((i+1)%tabs.length);});
+    t.addEventListener('keydown',e=>{const n=tabs.length,k={ArrowDown:(i+1)%n,ArrowRight:(i+1)%n,ArrowUp:(i+n-1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];if(k===undefined)return;e.preventDefault();auto(false);go(k,true);tabs[k].focus({preventScroll:true});});});
+  hold.addEventListener('click',()=>auto(!box.classList.contains('auto')));
+  let begun=false;scenes[0].classList.remove('on');
+  new IntersectionObserver(([e])=>{const seen=e.isIntersecting;if(seen&&!begun){begun=true;go(0);if(!calm.matches)auto(true);}box.classList.toggle('rest',!seen);},{threshold:.35}).observe(box.querySelector('.scenes'));
+}
+{ // try it: keep or cancel each edit
+  const spots=[...document.querySelectorAll('#sheet [data-old]')],left=document.getElementById('left'),again=document.getElementById('again');let open=0;
+  const icon=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const count=()=>{left.textContent=open?`확인할 곳 ${open}개`:'모두 확인했습니다';again.hidden=open>0;};
+  const start=()=>{open=spots.length;spots.forEach(s=>{const {old,new:now}=s.dataset;s.className='';s.innerHTML=`<del>${old}</del><ins>${now}</ins><span class="pick"><button type="button" aria-label="‘${now}’ 유지">${icon('M4 13l5 5L20 6')}</button><button type="button" aria-label="‘${now}’ 취소">${icon('M6 6l12 12M18 6L6 18')}</button></span>`;
+    s.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{s.textContent=i?old:now;s.className='done';open--;count();(document.querySelector('#sheet button')??again).focus({preventScroll:true});}));});count();};
+  again.addEventListener('click',()=>{start();document.querySelector('#sheet button').focus({preventScroll:true});});start();
+}
+</script>
+</body>
+</html>
