@@ -108,6 +108,8 @@ del,ins{padding-block:.1em;box-decoration-break:clone;-webkit-box-decoration-bre
 .wf .wf-cursor{position:absolute;right:5%;top:60%;width:1.8rem;opacity:0;stroke:#fff;fill:var(--night);filter:drop-shadow(0 2px 3px #101d3838);pointer-events:none}
 #wf-body{display:flex;flex-direction:column;padding:1rem clamp(1.25rem,4vw,3.5rem);min-height:31.5rem;gap:.65rem}
 .wf-toolbar,.wf-actions{display:flex;align-items:center;justify-content:space-between;min-height:2.75rem;color:#405575;font-size:.9375rem;gap:.5rem}
+.wf-toolbar>div{display:flex;align-items:center;gap:clamp(.65rem,2vw,1.4rem)}
+.wf.paused *{animation-play-state:paused!important}
 .wf-toolbar>span{font-weight:600;letter-spacing:.02em}
 .wf-toolbar button,.wf-actions button{min-height:2.75rem;padding:.4rem 0}
 .wf-actions button:hover,.wf-toolbar button:hover{text-decoration:underline;text-underline-offset:.2em}
@@ -135,11 +137,17 @@ del,ins{padding-block:.1em;box-decoration-break:clone;-webkit-box-decoration-bre
 .wf .ask1{background:var(--night);color:white}.wf .ask1:hover{background:#254fa3;color:white}
 .fine{margin-top:1.5rem;font-size:.9375rem;color:var(--sub)}
 @media(prefers-reduced-motion:no-preference){
+  .wf button.cue{animation:wf-cue .95s var(--cue-delay) ease-in-out both}
   .wf.demo .wf-cursor{animation:wf-click 1.35s var(--out) both}
   .wf.demo .wf-open{animation:wf-press .35s .84s both}
   .wf-panel.on{animation:wf-enter .35s var(--out) both}
   .wf-choices button{transition:transform .25s var(--out)}
   .wf-choices button:hover{transform:translateY(-3px)}
+}
+@keyframes wf-cue{
+  0%{box-shadow:0 0 0 0 transparent}
+  35%,100%{box-shadow:0 0 0 3px var(--blue),0 0 0 8px #2459c922}
+  72%{transform:scale(.965)}
 }
 @keyframes wf-click{0%{opacity:0;transform:translate(5rem,4rem)}35%,65%{opacity:1;transform:none}73%{opacity:1;transform:scale(.8)}83%{opacity:1;transform:none}100%{opacity:0}}
 @keyframes wf-press{50%{transform:scale(.94);background:var(--night);color:white}}
@@ -162,7 +170,7 @@ del,ins{padding-block:.1em;box-decoration-break:clone;-webkit-box-decoration-bre
   .wf .s-rev{padding:1rem}.wf .s-rev li,.wf .s-rev em,.wf .s-rev p{font-size:.9rem}.wf .s-rev em{padding:.25rem .4rem}
   .wf .s-prop{gap:.7rem}.wf .s-prop .now{margin:0}.wf-actions,.wf-toolbar{font-size:.875rem}
 }
-@media(max-width:23rem){.wf-brand img{display:none}.wf-side{padding:.5rem}.wf-side .wf-open{padding:.6rem}.wf .s-rev{padding:.8rem}}
+@media(max-width:23rem){.wf-toolbar{font-size:.8rem}.wf-brand img{display:none}.wf-side{padding:.5rem}.wf-side .wf-open{padding:.6rem}.wf .s-rev{padding:.8rem}}
 
 .stage .here{position:absolute;left:.75%;top:14%;width:12.6%;height:5.4%;border-radius:clamp(.2rem,.8vw,.65rem);box-shadow:0 0 0 clamp(1.5px,.22vw,3px) var(--blue)}
 
@@ -292,7 +300,7 @@ footer{margin-top:clamp(5rem,11vw,9rem);padding-block:2.5rem 3rem;border-top:1px
 
 <section id="workflow"><div class="in">
 <div class="head"><h2>제안요청서 검토부터<br>제안서 작성까지.</h2>
-<p>앱 왼쪽 메뉴에서 <b>AI 워크플로</b>를 엽니다. 아래에서 에이전트를 골라 예시 문서로 체험해 보세요.</p></div>
+<p>앱 왼쪽 메뉴에서 <b>AI 워크플로</b>를 엽니다. 두 에이전트의 사용 예를 보거나 직접 눌러 체험해 보세요.</p></div>
 <div class="wf" role="group" aria-label="AI 워크플로 체험">
   <div class="wf-side">
     <div class="wf-brand"><img src="img/logo.svg" width="28" height="28" alt="">AlanDocs</div>
@@ -305,7 +313,7 @@ footer{margin-top:clamp(5rem,11vw,9rem);padding-block:2.5rem 3rem;border-top:1px
     <span class="wf-docs" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h7l2 3h9v12H3z"/></svg>문서</span>
   </div>
   <div id="wf-body">
-    <div class="wf-toolbar"><span>예시 체험</span><button data-go="intro" hidden>↻ 처음부터</button></div>
+    <div class="wf-toolbar"><span>예시 체험</span><div><button id="wf-play" hidden>▶ 전체 재생</button><button data-go="intro" hidden>↻ 처음부터</button></div></div>
     <div class="wf-panel" data-panel="intro">
       <div class="wf-paper"><span>스마트 도서관 구축 사업</span><h3>제안요청서</h3><p>도서관 3곳에 무인 대출기를 설치하고 통합 예약 시스템을 구축합니다.</p><b>입찰 참가 자격</b><p>최근 3년 이내 유사 사업을 1건 이상 수행한 업체</p></div>
     </div>
@@ -457,11 +465,15 @@ document.querySelector('a[href="#help"]').addEventListener('click',()=>{document
   const panels=demo.querySelectorAll('[data-panel]'),actions=demo.querySelector('.wf-actions');
   const restart=demo.querySelector('[data-go="intro"]'),replay=demo.querySelector('#wf-replay');
   const calm=matchMedia('(prefers-reduced-motion:reduce)');
-  let timer,observer;
-  function show(step,manual=true){
-    observer?.disconnect();
-    clearTimeout(timer);
-    demo.classList.remove('demo');
+  // Show both workflows once. Manual actions never move on a timer.
+  const play=demo.querySelector('#wf-play');
+  const tour=[
+    ['intro',1400],['choose',3000],['review-file',2400],['review',5700],
+    ['choose',2400],['proposal-file',2400],['proposal',5700],['approved',0]
+  ];
+  let index=0,remaining=tour[0][1],timer=null,started=0;
+  let mode=calm.matches?'manual':'playing',visible=false;
+  function show(step,manual){
     const panel=demo.querySelector('[data-panel="'+step+'"]');
     for(const p of panels){p.hidden=p!==panel;p.classList.toggle('on',p===panel);}
     const intro=step==='intro',choice=step==='choose';
@@ -479,26 +491,76 @@ document.querySelector('a[href="#help"]').addEventListener('click',()=>{document
       }
     }
   }
-  function start(){
-    if(calm.matches)return;
-    demo.classList.add('demo');
-    timer=setTimeout(()=>show('choose',false),1160);
+  function sync(){
+    if(timer!==null){
+      clearTimeout(timer);
+      remaining=Math.max(0,remaining-(performance.now()-started));
+      timer=null;
+    }
+    const auto=mode==='playing'||mode==='paused';
+    const running=mode==='playing'&&visible&&!document.hidden;
+    play.hidden=calm.matches;
+    play.textContent=mode==='playing'?'Ⅱ 일시정지':mode==='paused'?'▶ 계속 보기':'▶ 전체 재생';
+    demo.classList.toggle('paused',auto&&!running);
+    demo.classList.toggle('demo',auto&&index===0);
+    if(!auto)demo.querySelector('.cue')?.classList.remove('cue');
+    if(!running)return;
+    started=performance.now();
+    timer=setTimeout(()=>{
+      timer=null;
+      index++;
+      drawStep();
+    },remaining);
   }
-  open.addEventListener('click',()=>show('choose'));
-  demo.addEventListener('click',e=>{
-    const button=e.target.closest('button[data-go]');
-    if(!button)return;
-    show(button.dataset.go);
-    if(button===restart)start();
+  function drawStep(){
+    const [step,duration]=tour[index];
+    remaining=duration;
+    show(step,false);
+    demo.querySelector('.cue')?.classList.remove('cue');
+    const next=tour[index+1]?.[0];
+    if(!next)mode='done';
+    else if(step!=='intro'){
+      const target=demo.querySelector('[data-panel="'+step+'"] [data-go="'+next+'"]')
+        ||actions.querySelector('[data-go="'+next+'"]');
+      if(target){
+        target.style.setProperty('--cue-delay',(duration-950)+'ms');
+        target.classList.add('cue');
+      }
+    }
+    sync();
+  }
+  function takeOver(){
+    mode='manual';
+    sync();
+  }
+  demo.addEventListener('focusin',e=>{
+    if(e.target!==play && e.target.matches('button:focus-visible'))takeOver();
   });
-  if(!calm.matches && 'IntersectionObserver' in window){
-    observer=new IntersectionObserver(([entry])=>{
-      if(entry.isIntersecting){observer.disconnect();start();}
-    },{threshold:.35});
-    observer.observe(demo);
-  }
+  demo.addEventListener('click',e=>{
+    const button=e.target.closest('button');
+    if(!button)return;
+    if(button===play){
+      if(mode==='playing'||mode==='paused'){
+        mode=mode==='playing'?'paused':'playing';
+        sync();
+      }else{
+        mode='playing';index=0;drawStep();
+      }
+      return;
+    }
+    takeOver();
+    show(button===open?'choose':button.dataset.go,true);
+  });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([entry])=>{
+      visible=entry.isIntersecting && entry.intersectionRatio>=.35;
+      sync();
+    },{threshold:[0,.35]}).observe(demo);
+  }else visible=true;
+  document.addEventListener('visibilitychange',sync);
+  calm.addEventListener('change',takeOver);
+  sync();
 }
-
 { // try it: keep or cancel each edit
   const spots=[...document.querySelectorAll('#sheet [data-old]')],left=document.getElementById('left'),again=document.getElementById('again');let open=0;
   const icon=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
