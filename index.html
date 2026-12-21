@@ -187,13 +187,14 @@ footer{margin-top:clamp(5rem,11vw,9rem);padding-block:2.5rem 3rem;border-top:1px
 <div class="in" id="show">
 <div class="stage"><div class="track">
 <figure id="s0" role="tabpanel" aria-labelledby="t0"><img src="img/ai.webp" width="2200" height="1372" draggable="false" alt="제안서에 AI가 고친 곳이 빨간색과 초록색으로 표시되고, 오른쪽 AI 도우미에 유지와 취소 단추가 있는 화면"></figure>
-<figure id="s1" role="tabpanel" aria-labelledby="t1"><img src="img/table.webp" width="2200" height="1372" draggable="false" alt="표와 그 숫자로 만든 막대 차트가 있는 문서"></figure>
-<figure id="s2" role="tabpanel" aria-labelledby="t2"><img src="img/privacy.webp" width="2200" height="1372" draggable="false" alt="문서에서 전화번호와 이메일을 찾아 가림 미리보기를 보여 주는 화면"></figure>
-<figure id="s3" role="tabpanel" aria-labelledby="t3"><img src="img/date.webp" width="2200" height="1372" draggable="false" alt="요일이 틀린 날짜를 찾아 수정 전후를 보여 주는 화면"></figure>
-<figure id="s4" role="tabpanel" aria-labelledby="t4"><img src="img/form.webp" width="2200" height="1372" draggable="false" alt="원본 문서와 입력란이 있는 양식을 나란히 보여 주는 화면"></figure>
+<figure id="s1" role="tabpanel" aria-labelledby="t1"><img src="img/workflow.webp" width="2200" height="1372" draggable="false" alt="제안요청서 옆 AI 도우미에서 검토 에이전트가 입찰 참가 자격을 표로 정리한 화면"></figure>
+<figure id="s2" role="tabpanel" aria-labelledby="t2"><img src="img/table.webp" width="2200" height="1372" draggable="false" alt="표와 그 숫자로 만든 막대 차트가 있는 문서"></figure>
+<figure id="s3" role="tabpanel" aria-labelledby="t3"><img src="img/privacy.webp" width="2200" height="1372" draggable="false" alt="문서에서 전화번호와 이메일을 찾아 가림 미리보기를 보여 주는 화면"></figure>
+<figure id="s4" role="tabpanel" aria-labelledby="t4"><img src="img/date.webp" width="2200" height="1372" draggable="false" alt="요일이 틀린 날짜를 찾아 수정 전후를 보여 주는 화면"></figure>
+<figure id="s5" role="tabpanel" aria-labelledby="t5"><img src="img/form.webp" width="2200" height="1372" draggable="false" alt="원본 문서와 입력란이 있는 양식을 나란히 보여 주는 화면"></figure>
 </div></div>
 <div class="tabs" role="tablist" aria-label="기능 화면"><span class="thumb" aria-hidden="true"></span>
-<button role="tab" id="t0" aria-controls="s0" aria-selected="true">AI 수정</button><button role="tab" id="t1" aria-controls="s1" aria-selected="false" tabindex="-1">표와 차트</button><button role="tab" id="t2" aria-controls="s2" aria-selected="false" tabindex="-1">개인정보 점검</button><button role="tab" id="t3" aria-controls="s3" aria-selected="false" tabindex="-1">문서 점검</button><button role="tab" id="t4" aria-controls="s4" aria-selected="false" tabindex="-1">양식 만들기</button></div>
+<button role="tab" id="t0" aria-controls="s0" aria-selected="true">AI 수정</button><button role="tab" id="t1" aria-controls="s1" aria-selected="false" tabindex="-1">AI 워크플로</button><button role="tab" id="t2" aria-controls="s2" aria-selected="false" tabindex="-1">표와 차트</button><button role="tab" id="t3" aria-controls="s3" aria-selected="false" tabindex="-1">개인정보 점검</button><button role="tab" id="t4" aria-controls="s4" aria-selected="false" tabindex="-1">문서 점검</button><button role="tab" id="t5" aria-controls="s5" aria-selected="false" tabindex="-1">양식 만들기</button></div>
 <p class="say" aria-live="polite">AI가 고친 곳을 문서 안에 표시합니다. 하나씩 유지하거나 취소하세요.</p>
 </div>
 </div>
@@ -278,7 +279,7 @@ document.querySelector('a[href="#help"]').addEventListener('click',()=>{document
 }
 { // screen switcher: one spring moves the screens and the tab marker; a drag can take it over at any moment
   const stage=document.querySelector('.stage'),track=stage.querySelector('.track'),slides=[...track.children],list=document.querySelector('.tabs'),tabs=[...list.querySelectorAll('button')],thumb=list.querySelector('.thumb'),say=document.querySelector('.say');
-  const words=['AI가 고친 곳을 문서 안에 표시합니다. 하나씩 유지하거나 취소하세요.','표를 채우고 바로 차트를 만듭니다.','전화번호와 이메일을 찾아 어떻게 가려질지 미리 보여 줍니다.','틀린 요일, 번호 순서, 맞지 않는 금액을 찾아 고칠 곳을 알려 줍니다.','쓰던 문서에서 내용만 비워 다시 쓸 양식을 만듭니다.'];
+  const words=['AI가 고친 곳을 문서 안에 표시합니다. 하나씩 유지하거나 취소하세요.','검토 에이전트가 제안요청서를 읽고 참가 자격과 확인할 일을 정리합니다.','표를 채우고 바로 차트를 만듭니다.','전화번호와 이메일을 찾아 어떻게 가려질지 미리 보여 줍니다.','틀린 요일, 번호 순서, 맞지 않는 금액을 찾아 고칠 곳을 알려 줍니다.','쓰던 문서에서 내용만 비워 다시 쓸 양식을 만듭니다.'];
   const calm=matchMedia('(prefers-reduced-motion:reduce)'),last=slides.length-1;
   let x=0,v=0,to=0,at=0,step=1,raf=0,then=0,damp=1,drag=null;
   const measure=()=>{step=slides[1].offsetLeft-slides[0].offsetLeft;};
