@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AlanDocs | 이스트소프트 AI 한글 문서 편집기</title>
-<meta name="description" content="한글 파일을 열어 편집하는 Mac·Windows 앱입니다. AI가 고친 곳은 하나씩 보고 유지하거나 취소합니다.">
+<meta name="description" content="AlanDocs는 Windows와 Mac에서 HWP·HWPX 문서를 편집하는 이스트소프트 앱입니다. AI 문장 수정, 제안서 작성, 공유 전 개인정보 점검을 예시로 체험하세요.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="AlanDocs | 이스트소프트">
 <meta property="og:description" content="한글 문서를 편집하고 AI가 제안한 수정은 하나씩 직접 결정하세요.">
@@ -108,7 +108,7 @@ h1{margin:.55rem 0 1.5rem;font:700 clamp(4.5rem,7.8vw,7.3rem)/1 Arial,sans-serif
 }
 @media(prefers-reduced-motion:reduce){.nums{transition:none}}
 /* screen switcher */
-#show{display:flex;flex-direction:column;padding-top:clamp(2rem,4vw,3rem)}
+.gallery{display:flex;flex-direction:column;padding-block:1rem 2rem;max-width:62rem;margin:auto;overflow:hidden}
 .stage{order:2;padding-block:0 .5rem;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .stage.held{cursor:grabbing}
 .track{display:flex;gap:1.5rem;will-change:transform}
@@ -356,46 +356,80 @@ footer p+p{margin-top:.4rem}
 @media(prefers-contrast:more){:root{--sub:#2c3547;--line:#6b768a}.nav{border-bottom:1px solid var(--ink)}}
 </style>
 <link rel="stylesheet" href="tour.css">
+<link rel="stylesheet" href="landing.css">
 <noscript><style>.wf{display:none}</style></noscript>
 </head>
 <body>
+<a class="skip" href="#top">본문으로 건너뛰기</a>
 <header class="nav"><div class="in"><a class="brand" href="#top"><img src="img/est.svg" width="120" height="30" alt="이스트소프트"><span>AlanDocs</span></a>
 <button class="menu-toggle" aria-controls="sections" aria-expanded="false" aria-label="메뉴"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="open-menu" d="M2 5h20M2 12h20M2 19h20"/><path class="close-menu" d="m4 4 16 16M4 20 20 4"/></svg></button>
-<nav id="sections" aria-label="메뉴"><a href="#hwp">한글 편집</a><a href="#ai">AI 수정</a><a href="#workflow">AI 워크플로</a><a href="#check">점검</a><a href="#privacy">개인정보</a><a href="#features">기능</a><a href="#faq">질문</a></nav>
-<a class="btn small" id="get" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>내려받기</a></div></header>
+<nav id="sections" aria-label="메뉴"><a href="#highlights">주요 기능</a><a href="#workflow">AI 워크플로</a><a href="#check">공유 전 점검</a><a href="#show">제품 화면</a><a href="#privacy">개인정보</a><a href="#faq">FAQ</a></nav>
+<a class="btn small" id="get" href="#download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>내려받기</a></div></header>
 
 <main>
 <div class="top" id="top">
 <div class="mast"><div class="in hero dark">
 <div class="hero-copy">
-<p class="maker">이스트소프트 AI 한글 문서 편집기</p>
-<h1>AlanDocs</h1>
-<p class="lead">한글 파일(.hwp, .hwpx)을 열고 바로 편집하세요.<br> AI가 제안한 수정은 하나씩 보고 직접 결정합니다.</p>
+<p class="maker"><img src="img/logo.svg" alt="" width="36" height="36">AlanDocs</p>
+<h1>한글 문서 편집부터<br>AI 검토까지</h1>
+<p class="lead">HWP·HWPX 문서를 열고 원래 형식으로 저장하세요.<br> AI가 다듬은 문장은 하나씩 비교하고 선택할 수 있어요.</p>
 <div class="acts"><a class="btn main" data-get="mac" href="https://github.com/est-alan/alandocs-app/releases/latest/download/AlanDocs-Mac.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.1 12.5c0-2.7 2.2-4.1 2.4-4.2a5.1 5.1 0 0 0-4-2.2c-1.8-.2-3.3 1-4.2 1-.9 0-2.3-1-3.7-1C4.5 6.2 2.1 9 2.1 13c0 2.7 1 5.5 2.3 7.4 1.1 1.6 2 2.7 3.4 2.6 1.3 0 1.9-.9 3.6-.9 1.7 0 2.2.9 3.7.9s2.4-1.2 3.4-2.7a13 13 0 0 0 1.7-3.6 4.8 4.8 0 0 1-3.1-4.2ZM15 4.2A5.2 5.2 0 0 0 16.3.5a5.5 5.5 0 0 0-3.6 1.8 4.8 4.8 0 0 0-1.3 3.5A4.4 4.4 0 0 0 15 4.2Z"/></svg>Mac용 내려받기</a><a class="btn line" data-get="win" href="https://github.com/est-alan/alandocs-app/releases/latest/download/AlanDocs-Windows-Setup.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1h10v10H1zM13 1h10v10H13zM1 13h10v10H1zM13 13h10v10H13z"/></svg>Windows용 내려받기</a></div>
 <p class="meta"><span id="ver">v0.1.0</span> · Windows 10·11 · <span>macOS 12 이상(Apple Silicon)</span> <a href="#help">설치 도움말</a></p>
-<dl class="nums"><div><dt>누적 내려받기</dt><dd id="n-all"></dd></div><div><dt>Windows 내려받기</dt><dd id="n-win"></dd></div><div><dt>Mac 내려받기</dt><dd id="n-mac"></dd></div></dl>
+
 </div>
-<img class="art" src="img/documents.svg" width="640" height="550" alt="">
+<div class="preview">
+  <div class="window">
+    <div class="titlebar" aria-hidden="true"><i></i><i></i><i></i><span>스마트 도서관 구축 제안서.hwpx</span></div>
+    <img class="art" fetchpriority="high" src="img/ai.webp" width="2200" height="1372" alt="AlanDocs에서 한글 제안서를 열고 AI가 제안한 문장 수정을 비교하는 화면">
+  </div>
+  <div class="suggestion">
+    <b><svg aria-hidden="true" viewBox="0 0 28 28"><path d="M11 3Q12 13 22 14 12 15 11 25 10 15 0 14 10 13 11 3M22 0Q22 5 28 6 22 7 22 12 21 7 16 6 21 5 22 0"/></svg>AI 수정 제안</b>
+    <p>통합 예약 시스템을 <del>만들려고 합니다.</del> <ins>구축하고자 함.</ins></p>
+    <a href="#ai">직접 수정해 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</div>
+
 </div></div>
-<div class="in" id="show">
-<div class="stage"><div class="track">
-<figure id="s0" role="tabpanel" aria-labelledby="t0"><img src="img/ai.webp" width="2200" height="1372" draggable="false" alt="제안서에 AI가 고친 곳이 빨간색과 초록색으로 표시되고, 오른쪽 AI 도우미에 유지와 취소 단추가 있는 화면"></figure>
-<figure id="s1" role="tabpanel" aria-labelledby="t1"><img src="img/workflow.webp" width="2200" height="1372" draggable="false" alt="제안요청서 옆 AI 도우미에서 검토 에이전트가 입찰 참가 자격을 표로 정리한 화면. 왼쪽 메뉴에 AI 워크플로가 있습니다"></figure>
-<figure id="s2" role="tabpanel" aria-labelledby="t2"><img src="img/table.webp" width="2200" height="1372" draggable="false" alt="표와 그 숫자로 만든 막대 차트가 있는 문서"></figure>
-<figure id="s3" role="tabpanel" aria-labelledby="t3"><img src="img/privacy.webp" width="2200" height="1372" draggable="false" alt="문서에서 전화번호와 이메일을 찾아 가림 미리보기를 보여 주는 화면"></figure>
-<figure id="s4" role="tabpanel" aria-labelledby="t4"><img src="img/date.webp" width="2200" height="1372" draggable="false" alt="요일이 틀린 날짜를 찾아 수정 전후를 보여 주는 화면"></figure>
-<figure id="s5" role="tabpanel" aria-labelledby="t5"><img src="img/form.webp" width="2200" height="1372" draggable="false" alt="원본 문서와 입력란이 있는 양식을 나란히 보여 주는 화면"></figure>
-</div></div>
-<div class="tabs" role="tablist" aria-label="기능 화면"><span class="thumb" aria-hidden="true"></span>
-<button role="tab" id="t0" aria-controls="s0" aria-selected="true">AI 수정</button><button role="tab" id="t1" aria-controls="s1" aria-selected="false" tabindex="-1">AI 워크플로</button><button role="tab" id="t2" aria-controls="s2" aria-selected="false" tabindex="-1">표와 차트</button><button role="tab" id="t3" aria-controls="s3" aria-selected="false" tabindex="-1">개인정보 점검</button><button role="tab" id="t4" aria-controls="s4" aria-selected="false" tabindex="-1">문서 점검</button><button role="tab" id="t5" aria-controls="s5" aria-selected="false" tabindex="-1">양식 만들기</button></div>
-<div class="tour-tools"><p class="say">빨간 글은 원문, 초록 글은 AI의 제안입니다. 문장 옆에서 유지하거나 취소하세요.</p>
-<div><button class="zoom" aria-pressed="false">확대해서 보기</button><button class="tour-play" hidden></button></div></div>
+
 </div>
+
+<nav id="highlights" class="highlights in" aria-label="주요 기능 체험">
+  <a href="#ai"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#d4e7ff" d="M7 6h24v35H7z"/><path d="M16 16h9M16 23h6M16 30h4"/><path fill="#3876ff" d="M34 16q1 11 11 12-10 1-11 12-1-11-11-12 10-1 11-12Z"/><path d="M40 5v8m-4-4h8"/></svg><span><b>AI 문장 수정</b>제안별로 유지하거나 취소</span></a>
+  <a href="#hwp"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="6" width="33" height="32" rx="4" fill="#d4e7ff"/><path d="M4 16h33M15 16v22M5 27h12"/><rect x="22" y="26" width="5" height="16" fill="white"/><rect x="31" y="30" width="5" height="12" fill="#90c3ff"/><rect x="40" y="21" width="5" height="21" fill="#3876ff"/></svg><span><b>한글 문서 편집</b>표와 차트 작성, PDF 저장</span></a>
+  <a href="#workflow"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="5" width="21" height="14" rx="4" fill="#d4e7ff"/><rect x="22" y="28" width="22" height="15" rx="4" fill="#3876ff"/><path d="M31 12h4q4 0 4 4v5m-4-4 4 4 4-4M16 36h-4q-4 0-4-4v-6m-4 4 4-4 4 4"/><path d="m29 35 3 3 6-6" stroke="white"/></svg><span><b>AI 워크플로</b>입찰 조건 검토와 제안서 작성</span></a>
+  <a href="#check"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#d4e7ff" d="M23 4 6 10v10q0 16 17 24 17-8 17-24V10Z"/><path fill="#3876ff" d="M23 4v40q17-8 17-24V10Z"/><path d="m15 23 6 6 11-12" stroke="white" stroke-width="4"/></svg><span><b>공유 전 점검</b>개인정보 가림과 날짜 확인</span></a>
+</nav>
+
+<section id="ai"><div class="in">
+<div class="section-name">AI 문장 수정</div>
+<div class="head"><h2>표현은 다듬고, 계약 기간은 그대로</h2><p>빨간색 원문과 초록색 제안을 비교하세요. ‘유지’는 제안을 반영하고 ‘취소’는 원문을 남깁니다.</p></div>
+<div class="try" role="group" aria-label="AI 수정 예시">
+  <div class="ask">
+    <div class="lesson-top"><b>AI 도우미</b><button class="tour-play" hidden></button></div>
+    <q>제안서 문장을 공문서 문체로 다듬어 줘.</q>
+    <p>예시 제안서의 첫 번째 수정은 유지하고, 기간이 6개월로 바뀐 두 번째 수정은 취소해 보세요.</p>
+    <output id="left">확인할 곳 2개</output>
+    <button id="again">다시 해 보기 ↻</button>
+  </div>
+  <div class="sheet" id="sheet">
+    <h3>스마트 도서관 구축 제안서</h3>
+    <div class="revision">
+      <b>1. 사업 개요</b>
+      <p>통합 예약 시스템을 <del>만들려고 합니다.</del> <ins>구축하고자 함.</ins></p>
+      <div class="pick"><button aria-pressed="false">✓ 유지</button><button aria-pressed="false">✕ 취소</button><small>표현 변경</small></div>
+    </div>
+    <div class="revision">
+      <b>2. 추진 일정</b>
+      <p>계약일로부터 <del>8개월 안에 구축을 마칩니다.</del> <ins>6개월 이내에 구축을 완료함.</ins></p>
+      <div class="pick"><button aria-pressed="false">✓ 유지</button><button aria-pressed="false">✕ 취소</button><small>기간 변경</small></div>
+    </div>
+  </div>
 </div>
+</div></section>
 
 <section id="hwp"><div class="in">
 <div class="section-name">한글 문서 편집</div>
-<div class="head"><h2>한글 문서,<br>쓰던 대로 고칩니다.</h2><p>쓰던 한글 문서에서 표를 편집하고 차트를 넣을 수 있습니다. 도서관 이용 보고서를 만드는 과정을 따라가 보세요.</p></div>
+<div class="head"><h2>표를 차트로 바꾸고 PDF로 공유하세요</h2><p>도서관 이용 보고서에 분기별 합계를 넣고, 대출 추이를 막대 차트로 비교해 보세요.</p></div>
 <div class="lesson" role="group" aria-label="표로 만드는 이용 현황 보고서">
   <div class="lesson-info">
     <div class="lesson-top"><b>보고서 만들기 예시</b><button class="tour-play" hidden></button></div>
@@ -422,44 +456,11 @@ footer p+p{margin-top:.4rem}
 </div>
 <details class="editor-shot"><summary>실제 편집 화면 보기</summary>
 <img class="shot" src="img/edit.webp" width="2112" height="1656" loading="lazy" alt="AlanDocs의 표 도구와 제안서 편집 화면"></details>
-<ul class="points">
-<li><h3>원래 형식으로 저장</h3><p>.hwp는 .hwp로, .hwpx는 .hwpx로 저장합니다. PDF로도 저장합니다.</p></li>
-<li><h3>표에서 차트까지</h3><p>셀을 합치고, 합계를 계산하고, 표의 숫자로 차트를 만듭니다.</p></li>
-<li><h3>긴 문서 정리</h3><p>차례, 각주, 머리말, 쪽 번호, 단, 수식을 넣습니다.</p></li>
-<li><h3>문서 암호</h3><p>암호를 걸어 저장하고, 암호가 있는 문서를 엽니다.</p></li>
-</ul></div></section>
-
-<section id="ai"><div class="in">
-<div class="section-name">AI 수정</div>
-<div class="head"><h2>고친 곳마다<br>물어봅니다.</h2><p>빨간색 원문과 초록색 제안을 비교하세요. ‘유지’를 누르면 제안을 반영하고, ‘취소’를 누르면 원문이 남습니다.</p></div>
-<div class="try" role="group" aria-label="AI 수정 예시">
-  <div class="ask">
-    <div class="lesson-top"><b>AI 도우미</b><button class="tour-play" hidden></button></div>
-    <q>제안서 문장을 공문서 문체로 다듬어 줘.</q>
-    <p>표현은 다듬되, 계약 기간은 원래대로 8개월을 유지해 보세요.</p>
-    <output id="left">확인할 곳 2개</output>
-    <button id="again">직접 해 보기 ↻</button>
-  </div>
-  <div class="sheet" id="sheet">
-    <h3>스마트 도서관 구축 제안서</h3>
-    <div class="revision">
-      <b>1. 사업 개요</b>
-      <p>통합 예약 시스템을 <del>만들려고 합니다.</del> <ins>구축하고자 함.</ins></p>
-      <div class="pick"><button aria-pressed="false">✓ 유지</button><button aria-pressed="false">✕ 취소</button><small>표현 변경</small></div>
-    </div>
-    <div class="revision">
-      <b>2. 추진 일정</b>
-      <p>계약일로부터 <del>8개월 안에 구축을 마칩니다.</del> <ins>6개월 이내에 구축을 완료함.</ins></p>
-      <div class="pick"><button aria-pressed="false">✓ 유지</button><button aria-pressed="false">✕ 취소</button><small>기간 변경</small></div>
-    </div>
-  </div>
-</div>
 </div></section>
 
 <section id="workflow"><div class="in">
 <div class="section-name">AI 워크플로</div>
-<div class="head"><h2>제안요청서 검토부터<br>제안서 작성까지.</h2>
-<p>왼쪽의 <b>AI 워크플로</b>에서 두 에이전트를 만나 보세요. 검토 에이전트는 입찰 조건을 찾고, 제안서 에이전트는 작성 계획을 세웁니다.</p></div>
+<div class="head"><h2>입찰 조건 검토부터 제안서 작성까지</h2><p>검토 에이전트가 참가 자격과 근거를 찾습니다. 제안서 에이전트와는 계획을 승인하고 예산을 검토해 보세요.</p></div>
 <div class="wf" role="group" aria-label="AI 워크플로 체험">
   <div class="wf-side">
     <div class="wf-brand"><img src="img/logo.svg" width="28" height="28" alt="">AlanDocs</div>
@@ -519,13 +520,12 @@ footer p+p{margin-top:.4rem}
   </div>
 </div>
 <noscript><p>검토 에이전트는 제안요청서에서 입찰 조건과 근거를 찾습니다. 제안서 에이전트는 자료 확인부터 제출 준비까지 13단계를 함께 진행합니다.</p></noscript>
-<p class="fine">이 체험은 예시 문서만 사용합니다. 앱에서는 AI 연결이 필요하며, 검토 결과에 대한 최종 판단은 직접 합니다.</p>
+<p class="fine">예시 문서로 두 에이전트를 체험할 수 있습니다. 앱에서는 AI 연결이 필요하며, 입찰 참가 여부는 직접 판단합니다.</p>
 </div></section>
 
 <section id="check"><div class="in">
 <div class="section-name">공유 전 점검</div>
-<div class="head"><h2>보내기 전에,<br>한 번 더 점검하세요.</h2>
-<p>문서에 남은 전화번호와 잘못 적은 요일을 찾아냅니다. 아래 예시에서 가릴 정보와 고칠 내용을 직접 선택해 보세요.</p></div>
+<div class="head"><h2>보내기 전에 연락처와 날짜를 확인하세요</h2><p>안내문에서 전화번호를 가리고, 날짜와 맞지 않는 요일을 고쳐 보세요. AI 연결 없이도 점검할 수 있습니다.</p></div>
 <div class="inspect" role="group" aria-label="공유 전 점검 체험">
   <div class="proof-desk">
     <div class="proof-sheet">
@@ -571,37 +571,12 @@ footer p+p{margin-top:.4rem}
     </div>
   </div>
 </div>
-<p class="fine">체험에서는 예시 문서만 바뀝니다. 앱에서는 AI 연결 없이 이메일 주소를 찾고, 번호 순서가 맞는지, 숫자와 한글로 쓴 금액이 같은지도 확인할 수 있습니다.</p>
+<p class="fine">이메일 주소를 찾거나 번호 순서를 점검할 수 있습니다. 숫자와 한글로 쓴 금액이 같은지도 확인합니다.</p>
 </div></section>
 
-<section id="privacy"><div class="in">
-<div class="section-name">개인정보 보호</div>
-<div class="head"><h2>문서는<br>내 컴퓨터에.</h2><p>AI는 필요할 때만 연결합니다. 연결하지 않아도 편집과 점검을 쓸 수 있습니다.</p></div>
-<div class="routes" role="group" aria-label="연결 방식별 문서 처리 예시">
-  <div class="lesson-top"><b>문서 처리 위치</b><button class="tour-play" hidden></button></div>
-  <div class="chapters">
-    <button aria-pressed="true">AI 연결 안 함</button>
-    <button aria-pressed="false">ChatGPT</button>
-    <button aria-pressed="false">Ollama</button>
-  </div>
-  <div class="route-map" aria-hidden="true">
-    <div class="endpoint"><svg viewBox="0 0 48 48"><path d="M11 4h17l10 10v30H11zM28 4v11h10M18 23h13M18 30h10"/></svg>내 문서</div>
-    <div class="route-line"><i></i></div>
-    <div class="endpoint"><svg viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="26" rx="3"/><path d="M24 34v6m-9 0h18M18 21l4 4 8-8"/></svg>
-    <svg viewBox="0 0 48 48"><path d="M13 37h23a9 9 0 0 0 0-18 13 13 0 0 0-25-1 10 10 0 0 0 2 19Z"/></svg><span>내 컴퓨터</span></div>
-  </div>
-  <p>문서를 열고 편집하거나 전화번호와 날짜를 점검할 때는 AI 연결이 필요 없습니다.</p>
-</div>
-<ul class="rows">
-<li><h3>열기와 저장</h3><p>문서는 내 컴퓨터에서 열고 저장합니다.</p></li>
-<li><h3>ChatGPT를 연결하면</h3><p>쓰던 ChatGPT 구독으로 로그인합니다. 부탁한 내용과 필요한 문서 내용이 OpenAI로 전송됩니다. 웹 검색은 끌 수 있습니다.</p></li>
-<li><h3>Ollama를 연결하면</h3><p>내 컴퓨터에서 도는 AI를 씁니다. 문서 내용이 AI 회사로 나가지 않습니다.</p></li>
-<li><h3>로그인 정보</h3><p>Mac은 키체인에, Windows는 Windows 데이터 보호 기능으로 암호화해 보관합니다.</p></li>
-</ul></div></section>
-
 <section id="features"><div class="in">
-<div class="section-name">주요 기능</div>
-<div class="head"><h2>지금 할 수 있는 일</h2></div>
+<div class="section-name">기능 둘러보기</div>
+<div class="head"><h2>쓰던 문서를 더 다양하게 활용하세요</h2><p>문서 비교, 양식 만들기, 폴더 검색 등 작업별 예시를 선택해 보세요.</p></div>
 <div class="show">
 <div class="names" role="tablist" aria-label="기능"><button role="tab" id="f0" aria-controls="p0" aria-selected="true">AI 도우미<i></i></button><button role="tab" id="f1" aria-controls="p1" aria-selected="false" tabindex="-1">점검과 보안<i></i></button><button role="tab" id="f2" aria-controls="p2" aria-selected="false" tabindex="-1">표와 차트<i></i></button><button role="tab" id="f3" aria-controls="p3" aria-selected="false" tabindex="-1">양식<i></i></button><button role="tab" id="f4" aria-controls="p4" aria-selected="false" tabindex="-1">글자와 문단<i></i></button><button role="tab" id="f5" aria-controls="p5" aria-selected="false" tabindex="-1">쪽과 긴 문서<i></i></button><button role="tab" id="f6" aria-controls="p6" aria-selected="false" tabindex="-1">그림과 개체<i></i></button><button role="tab" id="f7" aria-controls="p7" aria-selected="false" tabindex="-1">파일<i></i></button></div>
 <div class="scenes">
@@ -629,18 +604,69 @@ footer p+p{margin-top:.4rem}
 <div class="scene" role="tabpanel" id="p7" aria-labelledby="f7"><div class="play" aria-hidden="true"><div class="s-doc"><span class="up" style="--d:0.1s">hwp</span><span class="up" style="--d:0.17s">hwpx</span><span class="up" style="--d:0.22s">docx</span><svg class="wipe" style="--d:0.8s" viewBox="0 0 48 24"><path d="M3 12h40M34 4l9 8-9 8"/></svg><span class="pdf slide" style="--d:1.2s">PDF</span></div></div><p>HWP, HWPX, DOCX 문서를 열어 편집하고 공유용 PDF로 저장합니다.</p></div>
 <button class="hold" type="button">일시정지</button>
 </div></div>
-<details class="more"><summary>전체 기능 보기</summary><div class="all"><div><h3>AI 도우미</h3><ul><li>문장 다듬기, 내용 수정, 표와 서식 편집</li><li>고친 곳마다 유지 또는 취소</li><li>웹에서 찾아 출처 링크와 함께 답하기(ChatGPT)</li><li>내 컴퓨터 폴더에서 찾아 출처와 함께 답하기</li><li>문서 내용 질문, 신청서 빈칸 채우기</li><li>제안요청서 검토, 제안서 작성</li><li>ChatGPT 또는 Ollama 연결</li></ul></div><div><h3>점검과 보안</h3><ul><li>주민등록번호, 전화번호, 이메일, 여권·계좌 번호 가리기</li><li>날짜와 요일, 번호 순서, 숫자와 한글 금액 확인</li><li>문서 비교로 추가·삭제·수정된 문단 확인</li><li>문서 암호, 배포용 문서, 문서 보안 설정</li></ul></div><div><h3>표와 차트</h3><ul><li>표 만들기, 그리기, 나누기, 붙이기</li><li>셀 합치기, 나누기, 테두리와 배경</li><li>합계, 평균, 곱, 계산식</li><li>문자열과 표 서로 바꾸기, 표로 차트 만들기</li></ul></div><div><h3>양식</h3><ul><li>완성된 문서를 빈 양식으로 만들기</li><li>비울 곳과 남길 곳을 미리 보며 고르기</li></ul></div><div><h3>글자와 문단</h3><ul><li>글자 모양, 문단 모양, 스타일, 모양 복사</li><li>문단 번호, 글머리표, 개요</li><li>한자 변환, 문자표, 덧말, 글자 겹치기</li><li>찾아 바꾸기, 빠른 교정, 맞춤법(한국어는 Mac만)</li></ul></div><div><h3>쪽과 긴 문서</h3><ul><li>편집 용지, 머리말/꼬리말, 쪽 번호, 바탕쪽</li><li>차례, 각주, 미주, 메모, 단, 구역</li><li>책갈피, 상호 참조, 하이퍼링크, 메일 머지</li><li>라벨, 원고지(한컴 한글 필요)</li></ul></div><div><h3>그림과 개체</h3><ul><li>그림, 사진, 도형, 글상자</li><li>글맵시, 수식, 캡션</li><li>그림에서 글자 가져오기</li></ul></div><div><h3>파일</h3><ul><li>한글 문서(.hwp, .hwpx) 열기, 편집, 저장</li><li>워드 문서(.docx) 열기, 편집</li><li>PDF로 저장, 인쇄</li><li>문서마당 서식으로 새 문서 만들기</li></ul></div></div></details>
+<details class="screens" id="show"><summary>실제 제품 화면 보기 <small>6가지 기능</small></summary><div class="gallery">
+<div class="stage"><div class="track">
+<figure id="s0" role="tabpanel" aria-labelledby="t0"><img src="img/ai.webp" width="2200" height="1372" draggable="false" alt="제안서에 AI가 고친 곳이 빨간색과 초록색으로 표시되고, 오른쪽 AI 도우미에 유지와 취소 단추가 있는 화면"></figure>
+<figure id="s1" role="tabpanel" aria-labelledby="t1"><img src="img/workflow.webp" width="2200" height="1372" draggable="false" alt="제안요청서 옆 AI 도우미에서 검토 에이전트가 입찰 참가 자격을 표로 정리한 화면. 왼쪽 메뉴에 AI 워크플로가 있습니다"></figure>
+<figure id="s2" role="tabpanel" aria-labelledby="t2"><img src="img/table.webp" width="2200" height="1372" draggable="false" alt="표와 그 숫자로 만든 막대 차트가 있는 문서"></figure>
+<figure id="s3" role="tabpanel" aria-labelledby="t3"><img src="img/privacy.webp" width="2200" height="1372" draggable="false" alt="문서에서 전화번호와 이메일을 찾아 가림 미리보기를 보여 주는 화면"></figure>
+<figure id="s4" role="tabpanel" aria-labelledby="t4"><img src="img/date.webp" width="2200" height="1372" draggable="false" alt="요일이 틀린 날짜를 찾아 수정 전후를 보여 주는 화면"></figure>
+<figure id="s5" role="tabpanel" aria-labelledby="t5"><img src="img/form.webp" width="2200" height="1372" draggable="false" alt="원본 문서와 입력란이 있는 양식을 나란히 보여 주는 화면"></figure>
+</div></div>
+<div class="tabs" role="tablist" aria-label="기능 화면"><span class="thumb" aria-hidden="true"></span>
+<button role="tab" id="t0" aria-controls="s0" aria-selected="true">AI 수정</button><button role="tab" id="t1" aria-controls="s1" aria-selected="false" tabindex="-1">AI 워크플로</button><button role="tab" id="t2" aria-controls="s2" aria-selected="false" tabindex="-1">표와 차트</button><button role="tab" id="t3" aria-controls="s3" aria-selected="false" tabindex="-1">개인정보 점검</button><button role="tab" id="t4" aria-controls="s4" aria-selected="false" tabindex="-1">문서 점검</button><button role="tab" id="t5" aria-controls="s5" aria-selected="false" tabindex="-1">양식 만들기</button></div>
+<div class="tour-tools"><p class="say">빨간 글은 원문, 초록 글은 AI의 제안입니다. 문장 옆에서 유지하거나 취소하세요.</p>
+<div><button class="zoom" aria-pressed="false">확대해서 보기</button><button class="tour-play" hidden></button></div></div>
+</div></details>
+<details class="more" id="all"><summary>전체 기능 보기</summary><div class="all"><div><h3>AI 도우미</h3><ul><li>문장 다듬기, 내용 수정, 표와 서식 편집</li><li>고친 곳마다 유지 또는 취소</li><li>웹에서 찾아 출처 링크와 함께 답하기(ChatGPT)</li><li>내 컴퓨터 폴더에서 찾아 출처와 함께 답하기</li><li>문서 내용 질문, 신청서 빈칸 채우기</li><li>제안요청서 검토, 제안서 작성</li><li>ChatGPT 또는 Ollama 연결</li></ul></div><div><h3>점검과 보안</h3><ul><li>주민등록번호, 전화번호, 이메일, 여권·계좌 번호 가리기</li><li>날짜와 요일, 번호 순서, 숫자와 한글 금액 확인</li><li>문서 비교로 추가·삭제·수정된 문단 확인</li><li>문서 암호, 배포용 문서, 문서 보안 설정</li></ul></div><div><h3>표와 차트</h3><ul><li>표 만들기, 그리기, 나누기, 붙이기</li><li>셀 합치기, 나누기, 테두리와 배경</li><li>합계, 평균, 곱, 계산식</li><li>문자열과 표 서로 바꾸기, 표로 차트 만들기</li></ul></div><div><h3>양식</h3><ul><li>완성된 문서를 빈 양식으로 만들기</li><li>비울 곳과 남길 곳을 미리 보며 고르기</li></ul></div><div><h3>글자와 문단</h3><ul><li>글자 모양, 문단 모양, 스타일, 모양 복사</li><li>문단 번호, 글머리표, 개요</li><li>한자 변환, 문자표, 덧말, 글자 겹치기</li><li>찾아 바꾸기, 빠른 교정, 맞춤법(한국어는 Mac만)</li></ul></div><div><h3>쪽과 긴 문서</h3><ul><li>편집 용지, 머리말/꼬리말, 쪽 번호, 바탕쪽</li><li>차례, 각주, 미주, 메모, 단, 구역</li><li>책갈피, 상호 참조, 하이퍼링크, 메일 머지</li><li>라벨, 원고지(한컴 한글 필요)</li></ul></div><div><h3>그림과 개체</h3><ul><li>그림, 사진, 도형, 글상자</li><li>글맵시, 수식, 캡션</li><li>그림에서 글자 가져오기</li></ul></div><div><h3>파일</h3><ul><li>한글 문서(.hwp, .hwpx) 열기, 편집, 저장</li><li>워드 문서(.docx) 열기, 편집</li><li>PDF로 저장, 인쇄</li><li>문서마당 서식으로 새 문서 만들기</li></ul></div></div></details>
 </div></section>
+
+<section id="privacy"><div class="in">
+<div class="section-name">개인정보 보호</div>
+<div class="head"><h2>AI 연결은 선택입니다</h2><p>문서는 내 컴퓨터에서 열고 저장합니다. AI 연결 방식을 선택해 문서 내용이 어디에서 처리되는지 확인하세요.</p></div>
+<div class="privacy-grid">
+<div class="routes" role="group" aria-label="연결 방식별 문서 처리 예시">
+  <div class="lesson-top"><b>문서 처리 위치</b><button class="tour-play" hidden></button></div>
+  <div class="chapters">
+    <button aria-pressed="true">AI 연결 안 함</button>
+    <button aria-pressed="false">ChatGPT</button>
+    <button aria-pressed="false">Ollama</button>
+  </div>
+  <div class="route-map" aria-hidden="true">
+    <div class="endpoint"><svg viewBox="0 0 48 48"><path d="M11 4h17l10 10v30H11zM28 4v11h10M18 23h13M18 30h10"/></svg>내 문서</div>
+    <div class="route-line"><i></i></div>
+    <div class="endpoint"><svg viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="26" rx="3"/><path d="M24 34v6m-9 0h18M18 21l4 4 8-8"/></svg>
+    <svg viewBox="0 0 48 48"><path d="M13 37h23a9 9 0 0 0 0-18 13 13 0 0 0-25-1 10 10 0 0 0 2 19Z"/></svg><span>내 컴퓨터</span></div>
+  </div>
+  <p>문서를 열고 편집하거나 전화번호와 날짜를 점검할 때는 AI 연결이 필요 없습니다.</p>
+</div>
+<ul class="rows">
+<li><h3>AI 없이 사용</h3><p>한글 문서 편집, 표와 차트 작성, 공유 전 점검을 사용할 수 있습니다.</p></li>
+<li><h3>ChatGPT를 연결하면</h3><p>요청과 답변에 필요한 문서 내용이 OpenAI로 전송됩니다. 웹 검색은 끌 수 있습니다.</p></li>
+<li><h3>Ollama를 연결하면</h3><p>내 컴퓨터에서 실행하는 AI가 문서를 처리합니다.</p></li>
+<li><h3>로그인 정보</h3><p>Mac은 키체인에, Windows는 Windows 데이터 보호 기능으로 암호화해 보관합니다.</p></li>
+</ul></div></div></section>
 
 <section id="faq"><div class="in">
 <div class="section-name">이용 안내</div>
 <div class="head"><h2>자주 묻는 질문</h2></div>
 <div>
-<details id="help"><summary>설치하거나 처음 열 때 경고가 나와요</summary><p><b>Mac:</b> 받은 파일을 열어 앱을 응용 프로그램 폴더로 옮깁니다. 앱이 열리지 않으면 한 번 열어 본 뒤 시스템 설정의 개인정보 보호 및 보안에서 ‘그래도 열기’를 누르세요.</p><p><b>Windows:</b> 받은 파일을 실행합니다. 경고 창이 뜨면 ‘추가 정보’를 누른 뒤 ‘실행’을 누르세요.</p></details>
-<details><summary>한컴 한글이 설치되어 있어야 하나요?</summary><p>한컴 한글의 글꼴, 라벨, 원고지는 한컴 한글이 설치된 컴퓨터에서만 쓸 수 있습니다. 글꼴이 없으면 문서가 조금 다르게 보일 수 있습니다.</p></details>
+<details><summary>어떤 파일을 열고 저장할 수 있나요?</summary><p>HWP와 HWPX 문서는 원래 파일 형식으로 저장할 수 있습니다. 워드 문서(.docx)도 열어 편집할 수 있고, 공유할 때는 PDF로 저장할 수 있습니다. 엑셀과 PDF 파일 편집은 지원하지 않습니다.</p></details>
+<details><summary>AI를 연결하지 않아도 쓸 수 있나요?</summary><p>네. 문서 편집과 공유 전 점검에는 AI가 필요 없습니다. AI 문장 수정과 에이전트를 사용하려면 ChatGPT 계정이나 내 컴퓨터의 Ollama를 연결하세요.</p></details>
+<details id="help"><summary>어떻게 설치하나요? 보안 경고가 뜨면 어떻게 하나요?</summary>
+<p><b>Mac</b>에서 DMG 파일을 열고 AlanDocs를 응용 프로그램 폴더로 옮기세요. <b>Windows</b>에서는 설치 파일(.exe)을 실행해 화면 안내를 따르세요.</p>
+<p>경고가 표시되면 설치를 멈추고 <a href="https://github.com/est-alan/alandocs-app/releases/latest">AlanDocs 배포 페이지</a>에서 받은 파일인지 확인하세요. 출처가 불분명하거나 악성 프로그램 경고가 뜨면 실행하지 마세요.</p>
+<p><a href="https://support.apple.com/ko-kr/102445">Mac 보안 안내</a>　<a href="https://support.microsoft.com/ko-kr/windows/security/windows-security/app-browser-control-in-the-windows-security-app">Windows 보안 안내</a></p></details>
+<details><summary>한컴 한글이 설치되어 있어야 하나요?</summary><p>기본 편집은 한컴 한글 없이도 가능합니다. 한컴 한글의 글꼴, 라벨, 원고지는 한컴 한글이 설치된 컴퓨터에서만 쓸 수 있습니다. 글꼴이 없으면 문서가 조금 다르게 보일 수 있습니다.</p></details>
 <details><summary>Mac과 Windows에서 똑같이 되나요?</summary><p>대부분 같습니다. 한국어 맞춤법 검사는 지금 Mac에서만 됩니다.</p></details>
-<details><summary>엑셀이나 PDF도 고칠 수 있나요?</summary><p>아니요. 한글 문서를 위한 앱입니다. 워드 문서(.docx)는 열어 고칠 수 있고, 한글 문서를 PDF로 저장할 수 있습니다.</p></details>
 </div></div></section>
+<section id="download" class="dark"><div class="in">
+<div><h2>AlanDocs 내려받기</h2>
+<p>Windows 10·11 또는 macOS 12 이상(Apple Silicon)</p>
+<div class="acts"><a class="btn main" data-get="mac" href="https://github.com/est-alan/alandocs-app/releases/latest/download/AlanDocs-Mac.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.1 12.5c0-2.7 2.2-4.1 2.4-4.2a5.1 5.1 0 0 0-4-2.2c-1.8-.2-3.3 1-4.2 1-.9 0-2.3-1-3.7-1C4.5 6.2 2.1 9 2.1 13c0 2.7 1 5.5 2.3 7.4 1.1 1.6 2 2.7 3.4 2.6 1.3 0 1.9-.9 3.6-.9 1.7 0 2.2.9 3.7.9s2.4-1.2 3.4-2.7a13 13 0 0 0 1.7-3.6 4.8 4.8 0 0 1-3.1-4.2ZM15 4.2A5.2 5.2 0 0 0 16.3.5a5.5 5.5 0 0 0-3.6 1.8 4.8 4.8 0 0 0-1.3 3.5A4.4 4.4 0 0 0 15 4.2Z"/></svg>Mac용 내려받기</a><a class="btn line" data-get="win" href="https://github.com/est-alan/alandocs-app/releases/latest/download/AlanDocs-Windows-Setup.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1h10v10H1zM13 1h10v10H13zM1 13h10v10H1zM13 13h10v10H13z"/></svg>Windows용 내려받기</a></div>
+<dl class="nums"><div><dt>누적 내려받기</dt><dd id="n-all"></dd></div><div><dt>Windows 내려받기</dt><dd id="n-win"></dd></div><div><dt>Mac 내려받기</dt><dd id="n-mac"></dd></div></dl></div>
+<img src="img/documents.svg" width="640" height="550" loading="lazy" alt="">
+</div></section>
 </main>
 
 <footer><div class="in"><div><a href="https://estsoft.ai/"><img src="img/est.svg" width="120" height="30" alt="EST"><span>이스트소프트 ↗</span></a><small>© 2026 ESTsoft Corp.</small></div><div><p>화면 속 문서와 이름, 연락처, AI 답변은 예시입니다.</p><p>한글과 한컴오피스는 한글과컴퓨터의 제품입니다. AlanDocs는 한글과컴퓨터와 관련이 없습니다.</p></div></div></footer>
@@ -658,10 +684,28 @@ footer p+p{margin-top:.4rem}
   document.addEventListener('focusin',e=>{if(!e.target.closest('.nav'))close()});
   matchMedia('(max-width:62rem)').addEventListener('change',close);
 }
-document.querySelector('a[href="#help"]').addEventListener('click',()=>{document.getElementById('help').open=true;});
+// A direct link to a collapsed answer or gallery opens it before scrolling.
+function revealDetails(hash){
+  const el=document.getElementById(hash.slice(1));
+  if(el instanceof HTMLDetailsElement)el.open=true;
+}
+document.querySelectorAll('a[href^="#"]').forEach(link=>{
+  link.addEventListener('click',()=>revealDetails(link.hash));
+});
+addEventListener('hashchange',()=>revealDetails(location.hash));
+revealDetails(location.hash);
+
 { // the visitor's computer
-  const ua=navigator.userAgent,os=/Windows/.test(ua)?'win':/Macintosh/.test(ua)&&navigator.maxTouchPoints<2?'mac':'';
-  if(os){const acts=document.querySelector('.acts'),mine=acts.querySelector(`[data-get=${os}]`);acts.prepend(mine);document.getElementById('get').href=mine.href;for(const a of acts.children)a.className='btn '+(a===mine?'main':'line');}
+  const ua=navigator.userAgent;
+  const os=/Windows/.test(ua)?'win':/Macintosh/.test(ua)&&navigator.maxTouchPoints<2?'mac':'';
+  if(os){
+    for(const acts of document.querySelectorAll('.acts')){
+      const mine=acts.querySelector(`[data-get=${os}]`);
+      acts.prepend(mine);
+      document.getElementById('get').href=mine.href;
+      for(const a of acts.children)a.className='btn '+(a===mine?'main':'line');
+    }
+  }
 }
 { // download counts: stats.json is refreshed every hour by .github/workflows/stats.yml
   const box=document.querySelector('.nums'),put=(id,n)=>{document.getElementById(id).textContent=n.toLocaleString('ko-KR');};
@@ -682,7 +726,7 @@ document.querySelector('a[href="#help"]').addEventListener('click',()=>{document
   ];
   // Frame the relevant part of each real screen. Values are x/y centre (%) and scale.
   const crops=[[38,40,2.55],[87,49,3.45],[38,70,2.18],[86,53,3.35],[85,82,3.15],[57,45,2.15]];
-  const root=document.querySelector('#show'),zoom=root.querySelector('.zoom');
+  const root=document.querySelector('.gallery'),zoom=root.querySelector('.zoom');
   function detail(on){
     slides[at].classList.toggle('detail',on);
     zoom.setAttribute('aria-pressed',String(on));
@@ -703,7 +747,7 @@ document.querySelector('a[href="#help"]').addEventListener('click',()=>{document
   say.textContent=words[0];
   const last=slides.length-1;
   let x=0,v=0,to=0,at=0,step=1,raf=0,then=0,damp=1,drag=null;
-  const measure=()=>{step=slides[1].offsetLeft-slides[0].offsetLeft;};
+  const measure=()=>{step=slides[1].offsetLeft-slides[0].offsetLeft||1;};
   const draw=()=>{track.style.transform=`translate3d(${x}px,0,0)`;const p=Math.min(last,Math.max(0,-x/step)),i=Math.min(last-1,Math.floor(p)),f=p-i,a=tabs[i],b=tabs[i+1];
     const width=a.offsetWidth+(b.offsetWidth-a.offsetWidth)*f;thumb.style.transform=`translateX(${a.offsetLeft+(b.offsetLeft-a.offsetLeft)*f}px) scaleX(${width})`;};
   const tick=now=>{let dt=Math.min(.032,(now-then)/1000);then=now;const w=2*Math.PI/.4;for(let n=0;n<4;n++){const h=dt/4;v+=(-w*w*(x-to)-2*damp*w*v)*h;x+=v*h;}

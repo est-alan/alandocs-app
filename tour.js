@@ -92,6 +92,7 @@ chapters(lesson,[3000,3500],i=>{
       draw(n,row.dataset.choice===choice?'':choice);
     });
   }));
+  document.querySelector('.suggestion a').addEventListener('click',()=>{manual();start(false)});
   again.addEventListener('click',()=>{manual();start(false);rows[0].querySelector('button').focus({preventScroll:true})});
   reduceMotion.addEventListener('change',()=>{if(root.classList.contains('original'))start(false)});
   start(!reduceMotion.matches);
